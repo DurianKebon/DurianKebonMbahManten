@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebon Durian Mbah Manten — Durian Premium Asli Kebun Keseneng Wonosobo</title>
+  <meta name="description" content="Pesan Durian Premium (Duri Hitam, Musang King, Masmuar, Bawor, Lokal Premium Keseneng) langsung dari Kebon Durian Mbah Manten Wonosobo. Kirim Box Bis/Travel, Hampers Eksklusif, & Reservasi Makan di Bawah Pohon jalur Dieng. Garansi 100% Ganti Baru!" />
+  <meta property="og:title" content="Kebon Durian Mbah Manten — Durian Premium & Hampers Wonosobo" />
+  <meta property="og:description" content="Panen Raya! Kuota Terbatas 100 kg/Hari. Duri Hitam, Musang King, Masmuar, Bawor & Lokal Premium. Kirim luar kota aman & garansi 100% diganti." />
+  <meta property="og:image" content="assets/images/musang-king.jpg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Scarcity Bar -->
+  <div class="top-bar">
+    <span class="pulse-dot"></span>
+    <span id="topBarText">PANEN RAYA DESEMBER • KUOTA TERBATAS 100 KG / HARI • GARANSI 100% DURIAN DIGANTI</span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand-logo">
+        <div class="brand-mark">M</div>
+        <div class="brand-text">
+          <strong>Kebon Durian Mbah Manten</strong>
+          <small>Sentra Keseneng, Wonosobo • Sejak 1960-an</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#katalog">Varian Durian</a>
+        <a href="#hampers">4 Paket Hampers</a>
+        <a href="#pengiriman">Kirim & Garansi</a>
+        <a href="#reservasi-dieng">Wisata Dieng</a>
+        <a href="#ulasan">Ulasan 5.0★</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-login" id="openLoginBtn" type="button" aria-label="Masuk Akun Member">
+          👤 <span id="loginBtnLabel">Masuk</span>
+        </button>
+        <button class="btn-cart" id="openCartBtn" type="button" aria-label="Buka Keranjang Belanja">
+          🛒 <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <a href="#katalog" class="btn btn-gold btn-sm">Pesan Sekarang</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">🌳 Panen Raya Langsung dari Bawah Pohon • Rating 5.0 ★ Google Maps</div>
+          <h1>Nikmati <span>Durian Premium</span> Grade A Asli Kebun Wonosobo</h1>
+          <p class="hero-lead">
+            Dipetik matang pohon langsung dari <strong>Dusun Keseneng, Selomerto</strong>. Tersedia <strong>Duri Hitam, Musang King, Masmuar, Bawor,</strong> hingga <strong>Lokal Premium</strong>. Siap kirim luar kota pakai box via bis/travel, paket hampers eksklusif, atau makan langsung di bawah pohon saat wisata ke Dieng.
+          </p>
+
+          <!-- Daily Scarcity Quota Bar -->
+          <div class="quota-box">
+            <div class="quota-top">
+              <span>🔥 Kuota Panen Harian: <strong id="quotaLimitText">100 kg / hari</strong></span>
+              <span>Tersisa: <strong id="quotaRemainText">24 kg hari ini</strong></span>
+            </div>
+            <div class="quota-track">
+              <div class="quota-fill" id="quotaBarFill"></div>
+            </div>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#katalog" class="btn btn-gold">Pesan Durian Kirim Box →</a>
+            <a href="#hampers" class="btn btn-outline-light">🎁 Lihat 4 Paket Hampers</a>
+            <a href="#reservasi-dieng" class="btn btn-outline-light">📍 Reservasi Makan (Dieng)</a>
+          </div>
+
+          <div class="hero-trust-inline">
+            <span>✓ Garansi 100% Ganti Baru</span>
+            <span>✓ Checkout Otomatis QRIS & VA (Mayar.id)</span>
+            <span>✓ Packing Box Aman Bis/Travel</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-main">
+            <img src="assets/images/musang-king.jpg" alt="Durian Musang King Premium Kebon Durian Mbah Manten Wonosobo" />
+            <div class="hero-float-badge">
+              <div>
+                <strong>Daging Tebal, Legit & Matang Pohon</strong>
+                <small>Rata-rata bobot premium ±2,5 kg/buah • Video QC sebelum kirim</small>
+              </div>
+              <a href="#katalog" class="btn btn-gold btn-sm">Cek Harga</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">🛡️</div>
+          <div>
+            <strong>Garansi 100% Diganti</strong>
+            <p>Mentah, hambar, atau tidak layak makan? Cukup kirim video belah, langsung kami ganti!</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">📦</div>
+          <div>
+            <strong>Kirim Luar Kota Aman</strong>
+            <p>Packing box rapi titip bis malam / travel express — sampai cepat & tetap segar.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">💳</div>
+          <div>
+            <strong>Checkout Payment Gateway</strong>
+            <p>Bayar praktis via QRIS, Virtual Account, & E-Wallet terverifikasi otomatis (Mayar.id).</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">⭐</div>
+          <div>
+            <strong>5,0 ★ di Google Maps</strong>
+            <p>Sentra durian Keseneng sejak 1960-an. Buka setiap hari 10.00–22.00 WIB.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Katalog 6 Varian Durian -->
+    <section id="katalog">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Katalog Panen Raya • Harga Langsung Kebun</span>
+          <h2>Pilih 6 Varian Durian Premium & Lokal Pilihan</h2>
+          <p>Rata-rata bobot durian premium (Bawor, Masmuar, Musang King, Duri Hitam) adalah <strong>±2,5 kg/buah</strong>. Pilih berat atau jumlah glundung, lalu langsung checkout atau masukkan keranjang.</p>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Dirender otomatis oleh app.js dari config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Paket Hampers Eksklusif -->
+    <section class="hampers-section" id="hampers">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">🎁 Edisi Spesial Nataru, Imlek & Corporate Gift</span>
+          <h2>4 Paket Hampers Durian Eksklusif Mbah Manten</h2>
+          <p>Dirancang dengan bobot riil durian premium <strong>±2,5 kg/buah</strong>, kemasan elegan, kartu ucapan custom, dan <strong>Video QC Timbang</strong> sebelum pengiriman. Cocok untuk keluarga, klien VIP, hingga hampers kantor.</p>
+        </div>
+
+        <div class="hampers-grid" id="hampersGrid">
+          <!-- Dirender otomatis oleh app.js dari config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Pengiriman Luar Kota & Garansi 100% -->
+    <section class="shipping-section" id="pengiriman">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Logistik Cepat & Tanpa Risiko</span>
+          <h2>Pengiriman Box Titip Bis / Travel & Garansi 100%</h2>
+          <p>Tidak perlu khawatir beli durian premium jarak jauh. Setiap paket dikemas khusus dalam box aman dan dikirim via jalur bis malam / travel express dari Wonosobo.</p>
+        </div>
+
+        <div class="shipping-layout">
+          <div class="info-panel">
+            <h3>🚌 Rute & Estimasi Pengiriman Box</h3>
+            <p style="font-size:0.9rem;color:var(--ink-500);margin-bottom:20px;">Pengiriman setiap hari langsung dari Wonosobo agar buah tiba dalam kondisi puncak kematangan.</p>
+            <div id="shippingRoutesList"></div>
+            <div style="margin-top:18px;padding:14px;background:var(--ivory-100);border-radius:12px;font-size:0.84rem;color:var(--emerald-900);">
+              <strong>💡 Tips Pemesanan Luar Kota:</strong> Untuk area Wonosobo kota juga tersedia via <strong>GrabFood</strong>. Untuk order grosir/reseller &gt; 20 kg, tersedia harga khusus!
+            </div>
+          </div>
+
+          <div class="guarantee-box">
+            <h3>🛡️ Garansi 100% Durian Diganti</h3>
+            <p style="color:rgba(255,255,255,0.85);font-size:0.94rem;">
+              Nama besar <strong>Kebon Durian Mbah Manten</strong> dijaga oleh kualitas setiap buah yang keluar dari kebun kami. Jika durian tidak sesuai janji, kami tanggung sepenuhnya:
+            </p>
+            <ul class="guarantee-steps">
+              <li><strong>Makan di Kebun:</strong> Belah di tempat — jika mentah, hambar, atau busuk, langsung tukar buah baru saat itu juga!</li>
+              <li><strong>Kirim Luar Kota &amp; Hampers:</strong> Rekam video unboxing &amp; saat membelah buah maksimal 6 jam setelah paket diterima.</li>
+              <li><strong>Ganti Baru / Refund Proporsional:</strong> Jika terbukti kualitas tidak layak, kami ganti buah baru pada pengiriman berikutnya atau refund sesuai bagian bermasalah.</li>
+              <li><strong>Transparansi Video QC:</strong> Sebelum box disegel, kami kirimkan foto/video timbangan asli buah pesanan Anda.</li>
+            </ul>
+            <a href="#katalog" class="btn btn-gold" style="width:100%;">Pesan Sekarang Tanpa Ragu →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservasi Makan di Bawah Pohon / Wisatawan Dieng -->
+    <section id="reservasi-dieng">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">🏔️ Destinasi Wajib Wisatawan Dieng & Wonosobo</span>
+          <h2>Reservasi Makan Durian Langsung di Bawah Pohon</h2>
+          <p>Sedang berlibur ke <strong>Dataran Tinggi Dieng</strong>? Wajib mampir ke Dusun Keseneng! Nikmati suasana kebun yang adem, pilih durian langsung dari pohon, dan amankan stok varian favorit sebelum kehabisan.</p>
+        </div>
+
+        <div class="dieng-grid">
+          <div>
+            <div class="dieng-visual">
+              <img src="assets/images/kebun-dieng.jpg" alt="Suasana Makan Durian di Bawah Pohon Kebon Durian Mbah Manten Wonosobo" />
+            </div>
+            <div class="dieng-meta">
+              <div class="meta-pill">
+                <strong>📍 Alamat Kebun</strong>
+                Dusun Keseneng, Sinduagung, Selomerto, Wonosobo
+              </div>
+              <div class="meta-pill">
+                <strong>🕙 Jam Operasional</strong>
+                Setiap Hari • 10.00 – 22.00 WIB
+              </div>
+              <div class="meta-pill">
+                <strong>🚗 Akses &amp; Parkir Gratis</strong>
+                Jalur Lingkar Selatan • Parkir mobil di bawah, motor sampai kebun
+              </div>
+              <div class="meta-pill">
+                <strong>✨ Fasilitas</strong>
+                Makan di kebun, toilet, terima kartu debit, Es King Durian
+              </div>
+            </div>
+            <a id="mapsLinkBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline-dark" style="width:100%;">🗺️ Buka Petunjuk Arah di Google Maps</a>
+          </div>
+
+          <form class="reserve-form" id="diengReserveForm">
+            <h3 style="font-family:var(--font-display);color:var(--emerald-900);margin-bottom:6px;font-size:1.35rem;">Form Reservasi Meja &amp; Booking Stok</h3>
+            <p style="font-size:0.84rem;color:var(--ink-500);margin-bottom:16px;">Booking dulu sebelum berangkat dari Dieng/luar kota agar varian Duri Hitam / Musang King / Lokal Premium kami sisihkan khusus untuk rombongan Anda.</p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="resName">Nama Lengkap *</label>
+                <input id="resName" type="text" required placeholder="Contoh: Budi Santoso" />
+              </div>
+              <div class="form-group">
+                <label for="resPhone">No. WhatsApp *</label>
+                <input id="resPhone" type="tel" required placeholder="08xxxxxxxxxx" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="resDate">Tanggal Kunjungan *</label>
+                <input id="resDate" type="date" required />
+              </div>
+              <div class="form-group">
+                <label for="resTime">Perkiraan Jam Tiba *</label>
+                <input id="resTime" type="time" value="13:00" required />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="resGuests">Jumlah Orang *</label>
+                <select id="resGuests">
+                  <option value="2–4 orang">2 – 4 orang (Keluarga/Pasangan)</option>
+                  <option value="5–10 orang">5 – 10 orang (Rombongan Kecil)</option>
+                  <option value="11–20 orang">11 – 20 orang (Rombongan Wisata)</option>
+                  <option value="> 20 orang">&gt; 20 orang (Bus / Gathering)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="resVariant">Request Varian Utama</label>
+                <select id="resVariant">
+                  <option value="Mix Premium (Duri Hitam + Musang King + Masmuar)">Mix Premium (Duri Hitam / Musang King)</option>
+                  <option value="Durian Lokal Premium Keseneng">Durian Lokal Premium Keseneng</option>
+                  <option value="Bawor &amp; Masmuar">Bawor &amp; Masmuar</option>
+                  <option value="Durian Lokal Super (Borongan)">Durian Lokal Super (Borongan)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:16px;">
+              <label for="resNote">Catatan Tambahan (Opsional)</label>
+              <textarea id="resNote" rows="2" placeholder="Misal: sekalian bungkus 2 box oleh-oleh pulang ke Jakarta"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold" style="width:100%;">Konfirmasi Reservasi Kebun →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ulasan Asli Google Maps -->
+    <section class="reviews-section" id="ulasan">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Terbukti 5,0 ★ di Google Maps</span>
+          <h2>Kata Pengunjung &amp; Pecinta Durian</h2>
+          <p>Ulasan asli dari pengunjung yang sudah merasakan langsung durian matang pohon di Kebon Durian Mbah Manten, bahkan tamu dari luar pulau seperti Palembang.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Tempat mantap, sensasi makan di bawah pohon langsung. Segar banget suasana kebunnya!”</p>
+            <div class="review-author">Soeseno <small>Local Guide • Google Maps 5★</small></div>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Rekomen untuk pecinta durian, tempatnya adem yang jelas duriannya juga jos jis!”</p>
+            <div class="review-author">Arum Sabela <small>Pengunjung • Google Maps 5★</small></div>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Durian enak, bisa request sesuai keinginan (manis/pahit/legit). Pelayanannya ramah banget.”</p>
+            <div class="review-author">Rudita <small>Local Guide • Google Maps 5★</small></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Pertanyaan Umum</span>
+          <h2>Yang Sering Ditanyakan Pembeli</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Bagaimana cara bayarnya? Bisa QRIS atau transfer bank otomatis?</summary>
+            <p>Bisa! Kami menyiapkan pembayaran otomatis via <strong>Payment Gateway Mayar.id</strong> (QRIS, Virtual Account BCA/Mandiri/BRI/BNI, &amp; E-Wallet) sehingga Anda tidak perlu repot konfirmasi manual. Jika ingin konsultasi ongkir bis/travel terlebih dahulu, Anda juga bisa langsung terhubung ke WhatsApp resmi kami di 0851-2676-5158.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Berapa rata-rata bobot 1 buah durian premium?</summary>
+            <p>Untuk varian premium (<strong>Duri Hitam, Musang King, Masmuar, dan Bawor</strong>), rata-rata bobot per buah adalah <strong>±2,5 kg</strong>. Sedangkan <strong>Durian Lokal Premium Keseneng</strong> dijual per glundung dengan kisaran bobot <strong>±1,5 kg</strong>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Apakah durian aman dikirim ke Jakarta, Bandung, Semarang, atau Surabaya?</summary>
+            <p>Sangat aman. Kami menggunakan <strong>packing box khusus</strong> dan mengirimkannya via <strong>Bis Malam / Travel Express</strong> langsung dari Wonosobo, sehingga tiba dalam hitungan jam (same-day Jateng/DIY) atau besok pagi (Jabodetabek/Jabar/Jatim) dalam kondisi segar dan tidak rusak.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Bagaimana cara klaim garansi jika durian ternyata mentah atau tidak bagus?</summary>
+            <p>Untuk makan di kebun, langsung kami ganti di tempat. Untuk pengiriman luar kota &amp; hampers, cukup kirimkan video unboxing &amp; proses belah buah ke WhatsApp resmi kami maksimal 6 jam setelah paket diterima — durian akan langsung kami ganti!</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Kebon Durian Mbah Manten</h4>
+          <p>Sentra durian matang pohon Dusun Keseneng, Desa Sinduagung, Kec. Selomerto, Kab. Wonosobo, Jawa Tengah 56361.</p>
+          <p>Buka Setiap Hari: <strong>10.00 – 22.00 WIB</strong></p>
+        </div>
+        <div>
+          <h4>Menu Cepat</h4>
+          <ul>
+            <li><a href="#katalog">Katalog 6 Varian Durian</a></li>
+            <li><a href="#hampers">4 Paket Hampers Eksklusif</a></li>
+            <li><a href="#pengiriman">Pengiriman Box &amp; Garansi</a></li>
+            <li><a href="#reservasi-dieng">Reservasi Wisata Dieng</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kontak &amp; Media Sosial</h4>
+          <ul>
+            <li><a id="footerWa" href="#" target="_blank" rel="noopener">WhatsApp: 0851-2676-5158</a></li>
+            <li><a id="footerIg" href="#" target="_blank" rel="noopener">Instagram: @kebon_durian_mbah_manten</a></li>
+            <li><a id="footerTt" href="#" target="_blank" rel="noopener">TikTok: @durian.kebon.mbah</a></li>
+            <li>Tersedia di GrabFood (Area Wonosobo)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Kebon Durian Mbah Manten • Wonosobo. Hak Cipta Dilindungi.</span>
+        <span>Garansi 100% Durian Diganti • Checkout Aman via Mayar.id</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-sticky-cta">
+    <button class="btn btn-outline-light btn-sm" id="mobileCartBtn" type="button">🛒 Keranjang (<span id="mobileCartCount">0</span>)</button>
+    <a href="#katalog" class="btn btn-gold btn-sm">Pesan Durian →</a>
+  </div>
+
+  <!-- Login / Member Modal -->
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="loginModalTitle">Akun Member &amp; Reseller</h3>
+        <button class="modal-close" id="closeLoginBtn" type="button" aria-label="Tutup">×</button>
+      </div>
+
+      <!-- View saat belum login -->
+      <div id="authFormsWrap">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tabLoginBtn" data-auth-tab="login">Masuk</button>
+          <button type="button" class="auth-tab" id="tabRegisterBtn" data-auth-tab="register">Daftar Baru</button>
+        </div>
+
+        <!-- Form Login -->
+        <form id="loginForm">
+          <p style="font-size:0.84rem;color:var(--ink-500);margin-bottom:14px;">Masuk untuk mempercepat checkout Mayar.id, melacak pesanan, dan akses harga khusus Reseller.</p>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="loginIdentifier">No. WhatsApp atau Email *</label>
+            <input id="loginIdentifier" type="text" required placeholder="08xxxxxxxxxx / nama@email.com" />
+          </div>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label for="loginPassword">Kata Sandi / PIN *</label>
+            <input id="loginPassword" type="password" required placeholder="Masukkan kata sandi" />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;margin-bottom:10px;">Masuk Sekarang →</button>
+          <button type="button" class="btn btn-outline-dark btn-sm" id="quickWaLoginBtn" style="width:100%;">Atau Minta Akses Reseller via WhatsApp</button>
+        </form>
+
+        <!-- Form Daftar -->
+        <form id="registerForm" style="display:none;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="regName">Nama Lengkap *</label>
+              <input id="regName" type="text" required placeholder="Nama lengkap" />
+            </div>
+            <div class="form-group">
+              <label for="regPhone">No. WhatsApp *</label>
+              <input id="regPhone" type="tel" required placeholder="08xxxxxxxxxx" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="regCity">Kota Domisili *</label>
+              <input id="regCity" type="text" required placeholder="Contoh: Jakarta / Semarang" />
+            </div>
+            <div class="form-group">
+              <label for="regRole">Tipe Akun</label>
+              <select id="regRole">
+                <option value="Member Premium">Member / Pembeli Hampers</option>
+                <option value="Calon Reseller / Grosir">Reseller / Grosir</option>
+                <option value="Wisatawan Dieng">Wisatawan Dieng</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label for="regPassword">Buat Kata Sandi *</label>
+            <input id="regPassword" type="password" required minlength="4" placeholder="Minimal 4 karakter" />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">Daftar &amp; Masuk Otomatis →</button>
+        </form>
+      </div>
+
+      <!-- View saat sudah login -->
+      <div id="memberProfileWrap" style="display:none;">
+        <div class="member-card">
+          <div class="member-avatar" id="memberAvatar">M</div>
+          <div>
+            <strong id="memberNameDisplay">Member</strong>
+            <small id="memberMetaDisplay">-</small>
+            <span class="member-pill" id="memberRoleDisplay">Member Premium</span>
+          </div>
+        </div>
+        <p style="font-size:0.84rem;color:var(--ink-500);margin:14px 0 18px;">
+          ✅ Data nama, WhatsApp, dan kota Anda otomatis terisi di form <strong>Checkout Mayar.id</strong> &amp; <strong>Reservasi Kebun Dieng</strong>.
+        </p>
+        <div style="display:grid;gap:10px;">
+          <button type="button" class="btn btn-gold" id="goCheckoutFromProfile" style="width:100%;">Lanjut ke Keranjang &amp; Checkout →</button>
+          <button type="button" class="btn btn-outline-dark btn-sm" id="logoutBtn" style="width:100%;">Keluar (Logout)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal (Siap-Colok Mayar.id + Fallback WhatsApp) -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Checkout Pesanan Anda</h3>
+        <button class="modal-close" id="closeModalBtn" type="button" aria-label="Tutup">×</button>
+      </div>
+
+      <div class="cart-items" id="cartItemsList"></div>
+
+      <div class="checkout-summary">
+        <div>
+          <small style="opacity:0.8;display:block;">Estimasi Total Pesanan</small>
+          <span style="font-size:0.78rem;color:var(--gold-200);">*Belum termasuk ongkir box bis/travel (sesuai kota)</span>
+        </div>
+        <strong id="cartTotalDisplay">Rp 0</strong>
+      </div>
+
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custName">Nama Penerima *</label>
+            <input id="custName" type="text" required placeholder="Nama lengkap" />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">No. WhatsApp *</label>
+            <input id="custPhone" type="tel" required placeholder="08xxxxxxxxxx" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custCity">Kota Tujuan *</label>
+            <input id="custCity" type="text" required placeholder="Contoh: Jakarta Selatan / Semarang" />
+          </div>
+          <div class="form-group">
+            <label for="custMethod">Metode Pengiriman *</label>
+            <select id="custMethod">
+              <option value="Kirim Box via Bis Malam / Travel Express">Kirim Box (Bis Malam / Travel)</option>
+              <option value="Ambil / Makan Langsung di Kebun Keseneng">Ambil / Makan di Kebun</option>
+              <option value="Kirim Hampers + Kartu Ucapan">Kirim Hampers + Kartu Ucapan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:14px;">
+          <label for="custNote">Catatan Rasa / Ucapan Hampers (Opsional)</label>
+          <textarea id="custNote" rows="2" placeholder="Misal: request manis agak pahit / tulisan kartu ucapan hampers"></textarea>
+        </div>
+
+        <div class="payment-note" id="paymentStatusNote">
+          💳 <strong>Metode Pembayaran:</strong> Siap terhubung otomatis ke <strong>Mayar.id</strong> (QRIS, Virtual Account, E-Wallet).
+        </div>
+
+        <div style="display:grid;gap:10px;">
+          <button type="submit" class="btn btn-gold" id="payNowBtn" style="width:100%;">Bayar Sekarang via Mayar.id →</button>
+          <button type="button" class="btn btn-outline-dark btn-sm" id="waCheckoutBtn" style="width:100%;">Atau Konsultasi &amp; Konfirmasi via WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

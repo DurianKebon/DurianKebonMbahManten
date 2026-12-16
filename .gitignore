@@ -1,0 +1,4 @@
+# Abaikan file foto mentah duplikat di root (foto web sudah terkurasi di assets/images/)
+/*.jpeg
+.DS_Store
+Thumbs.db

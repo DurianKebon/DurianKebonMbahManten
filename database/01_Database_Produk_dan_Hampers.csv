@@ -1,0 +1,12 @@
+ID_Produk,Kategori,Nama_Produk,Harga_IDR,Satuan,Estimasi_Bobot_Kg,Estimasi_Harga_Per_Buah_IDR,Deskripsi_Singkat,Link_Mayar_ID,Status_Stok
+duri-hitam,Satuan Premium,Duri Hitam (Black Thorn / Ochee),500000,kg,2.5,1250000,"Manis pekat, legit creamy, pahit elegan khas Ochee, warna oranye tembaga",BELUM_DIISI,Ready Panen Raya
+musang-king,Satuan Premium,Musang King Premium,250000,kg,2.5,625000,"Kuning kunyit cerah, daging super tebal, biji kempes, manis legit lembut",BELUM_DIISI,Ready Panen Raya
+masmuar,Satuan Premium,Masmuar (D168 / IOI),220000,kg,2.5,550000,"Warna oranye keemasan, tekstur lembut lumer, manis gurih beraroma harum",BELUM_DIISI,Ready Panen Raya
+bawor,Satuan Premium,Bawor Premium,150000,kg,2.5,375000,"Daging kuning mentega tebal, biji kecil, manis legit sedikit pahit nikmat",BELUM_DIISI,Ready Panen Raya
+lokal-premium,Satuan Lokal,Durian Lokal Premium Keseneng,200000,glundung,1.5,200000,"Pilihan terbaik pohon tua Keseneng (~1.5 kg/glundung), aroma tajam otentik",BELUM_DIISI,Ready Panen Raya
+lokal-super,Satuan Lokal,Durian Lokal Super,100000,kg,1.5,150000,"Fresh panen harian kebun Keseneng, cocok pesta durian keluarga & reseller",BELUM_DIISI,Ready Panen Raya
+hampers-lokal-super,Hampers,Hampers Lokal Super,350000,paket,3.0,350000,"2 buah Durian Lokal Super (~3 kg) + Box Aman + Pita & Kartu Ucapan + Garansi",BELUM_DIISI,Ready
+hampers-keseneng-klasik,Hampers,Hampers Keseneng Klasik,475000,paket,3.0,475000,"2 glundung Durian Lokal Premium (~3 kg) + Hardbox/Box Eksklusif + Pita Emas & Kartu Ucapan",BELUM_DIISI,Ready
+hampers-trio-nusantara,Hampers,Hampers Trio Nusantara,1750000,paket,7.5,1750000,"1 Bawor (2.5 kg) + 1 Masmuar (2.5 kg) + 1 Musang King (2.5 kg) + Keranjang/Box Premium + Video QC",BELUM_DIISI,Ready
+hampers-sultan,Hampers,Hampers Sultan Mbah Manten,2750000,paket,7.5,2750000,"1 Duri Hitam (2.5 kg) + 1 Musang King (2.5 kg) + 1 Masmuar (2.5 kg) + Packaging Kayu/Eksklusif + Video QC",BELUM_DIISI,Ready
+reservasi-vip-dieng,Reservasi,DP Reservasi VIP Makan di Kebun (Dieng),200000,booking,0,200000,"Booking meja & sisihkan stok varian premium untuk wisatawan Dieng/rombongan",BELUM_DIISI,Buka Harian
