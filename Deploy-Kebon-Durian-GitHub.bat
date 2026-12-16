@@ -154,7 +154,9 @@ if errorlevel 1 (
     echo [2/3] Menyimpan perubahan: !COMMIT_MSG!
     git commit -m "!COMMIT_MSG!"
 ) else (
-    echo [2/3] Tidak ada perubahan file baru. Melanjutkan push...
+    set "COMMIT_MSG=Trigger redeploy GitHub Pages (%date% %time:~0,5%)"
+    echo [2/3] Memicu deploy ulang ke GitHub Pages...
+    git commit --allow-empty -m "!COMMIT_MSG!"
 )
 
 echo [3/3] Mengirim ke GitHub (!GH_USER!/!GH_REPO!)...
