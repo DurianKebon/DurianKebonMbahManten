@@ -7,8 +7,9 @@
   <meta name="description" content="Pesan Durian Premium (Duri Hitam, Musang King, Masmuar, Bawor, Lokal Premium Keseneng) langsung dari Kebon Durian Mbah Manten Wonosobo. Kirim Box Bis/Travel, Hampers Eksklusif, & Reservasi Makan di Bawah Pohon jalur Dieng. Garansi 100% Ganti Baru!" />
   <meta property="og:title" content="Kebon Durian Mbah Manten — Durian Premium & Hampers Wonosobo" />
   <meta property="og:description" content="Panen Raya! Kuota Terbatas 100 kg/Hari. Duri Hitam, Musang King, Masmuar, Bawor & Lokal Premium. Kirim luar kota aman & garansi 100% diganti." />
-  <meta property="og:image" content="assets/images/musang-king.jpg" />
+  <meta property="og:image" content="assets/images/logo-mbah-manten.jpg" />
   <meta property="og:type" content="website" />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo-mbah-manten.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,9 +28,9 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#beranda" class="brand-logo">
-        <div class="brand-mark">M</div>
+        <img src="assets/images/logo-mbah-manten.jpg" alt="Logo Durian Kebon Mbah Manten" class="brand-mark-img" />
         <div class="brand-text">
-          <strong>Kebon Durian Mbah Manten</strong>
+          <strong>Durian Kebon Mbah Manten</strong>
           <small>Sentra Keseneng, Wonosobo • Sejak 1960-an</small>
         </div>
       </a>
@@ -80,11 +81,12 @@
             <a href="#katalog" class="btn btn-gold">Pesan Durian Kirim Box →</a>
             <a href="#hampers" class="btn btn-outline-light">🎁 Lihat 4 Paket Hampers</a>
             <a href="#reservasi-dieng" class="btn btn-outline-light">📍 Reservasi Makan (Dieng)</a>
+            <a id="heroGrabBtn" href="#" target="_blank" rel="noopener" class="btn btn-grab">🛵 GrabFood (Wonosobo)</a>
           </div>
 
           <div class="hero-trust-inline">
             <span>✓ Garansi 100% Ganti Baru</span>
-            <span>✓ Checkout Otomatis QRIS & VA (Mayar.id)</span>
+            <span>✓ Order Cepat via WhatsApp &amp; GrabFood</span>
             <span>✓ Packing Box Aman Bis/Travel</span>
           </div>
         </div>
@@ -92,6 +94,7 @@
         <div class="hero-visual">
           <div class="hero-card-main">
             <img src="assets/images/musang-king.jpg" alt="Durian Musang King Premium Kebon Durian Mbah Manten Wonosobo" />
+            <img src="assets/images/logo-mbah-manten.jpg" alt="Stempel Resmi Durian Kebon Mbah Manten" class="hero-logo-seal" />
             <div class="hero-float-badge">
               <div>
                 <strong>Daging Tebal, Legit & Matang Pohon</strong>
@@ -122,10 +125,10 @@
           </div>
         </div>
         <div class="trust-item">
-          <div class="trust-icon">💳</div>
+          <div class="trust-icon">🛵</div>
           <div>
-            <strong>Checkout Payment Gateway</strong>
-            <p>Bayar praktis via QRIS, Virtual Account, & E-Wallet terverifikasi otomatis (Mayar.id).</p>
+            <strong>Order WA &amp; GrabFood Lokal</strong>
+            <p>Luar kota via WA (Box Bis/Travel), area Wonosobo bisa langsung pesan instan di GrabFood.</p>
           </div>
         </div>
         <div class="trust-item">
@@ -182,8 +185,12 @@
             <h3>🚌 Rute & Estimasi Pengiriman Box</h3>
             <p style="font-size:0.9rem;color:var(--ink-500);margin-bottom:20px;">Pengiriman setiap hari langsung dari Wonosobo agar buah tiba dalam kondisi puncak kematangan.</p>
             <div id="shippingRoutesList"></div>
-            <div style="margin-top:18px;padding:14px;background:var(--ivory-100);border-radius:12px;font-size:0.84rem;color:var(--emerald-900);">
-              <strong>💡 Tips Pemesanan Luar Kota:</strong> Untuk area Wonosobo kota juga tersedia via <strong>GrabFood</strong>. Untuk order grosir/reseller &gt; 20 kg, tersedia harga khusus!
+            <div class="grab-banner">
+              <div>
+                <strong>🛵 Area Wonosobo &amp; Sekitarnya?</strong>
+                <p>Pesan durian segar langsung diantar cepat ke rumah/hotel Anda lewat GrabFood resmi kami.</p>
+              </div>
+              <a id="shippingGrabBtn" href="#" target="_blank" rel="noopener" class="btn btn-grab btn-sm">Buka GrabFood →</a>
             </div>
           </div>
 
@@ -360,10 +367,13 @@
   <footer>
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <h4>Kebon Durian Mbah Manten</h4>
-          <p>Sentra durian matang pohon Dusun Keseneng, Desa Sinduagung, Kec. Selomerto, Kab. Wonosobo, Jawa Tengah 56361.</p>
-          <p>Buka Setiap Hari: <strong>10.00 – 22.00 WIB</strong></p>
+        <div class="footer-brand-col">
+          <img src="assets/images/logo-mbah-manten.jpg" alt="Logo Durian Kebon Mbah Manten" class="footer-logo-img" />
+          <div>
+            <h4>Durian Kebon Mbah Manten</h4>
+            <p>Sentra durian matang pohon Dusun Keseneng, Desa Sinduagung, Kec. Selomerto, Kab. Wonosobo, Jawa Tengah 56361.</p>
+            <p>Buka Setiap Hari: <strong>10.00 – 22.00 WIB</strong></p>
+          </div>
         </div>
         <div>
           <h4>Menu Cepat</h4>
@@ -380,7 +390,7 @@
             <li><a id="footerWa" href="#" target="_blank" rel="noopener">WhatsApp: 0851-2676-5158</a></li>
             <li><a id="footerIg" href="#" target="_blank" rel="noopener">Instagram: @kebon_durian_mbah_manten</a></li>
             <li><a id="footerTt" href="#" target="_blank" rel="noopener">TikTok: @durian.kebon.mbah</a></li>
-            <li>Tersedia di GrabFood (Area Wonosobo)</li>
+            <li><a id="footerGrab" href="#" target="_blank" rel="noopener">🛵 Order Lokal via GrabFood (Wonosobo)</a></li>
           </ul>
         </div>
       </div>
@@ -533,12 +543,12 @@
         </div>
 
         <div class="payment-note" id="paymentStatusNote">
-          💳 <strong>Metode Pembayaran:</strong> Siap terhubung otomatis ke <strong>Mayar.id</strong> (QRIS, Virtual Account, E-Wallet).
+          💬 <strong>Order via WhatsApp:</strong> Pesanan Anda langsung terhubung ke Admin WhatsApp resmi (<strong>0851-2676-5158</strong>) untuk konfirmasi stok, ongkir box bis/travel, &amp; pembayaran QRIS/Transfer.
         </div>
 
         <div style="display:grid;gap:10px;">
-          <button type="submit" class="btn btn-gold" id="payNowBtn" style="width:100%;">Bayar Sekarang via Mayar.id →</button>
-          <button type="button" class="btn btn-outline-dark btn-sm" id="waCheckoutBtn" style="width:100%;">Atau Konsultasi &amp; Konfirmasi via WhatsApp</button>
+          <button type="submit" class="btn btn-gold" id="payNowBtn" style="width:100%;">Pesan Sekarang via WhatsApp (Respon Cepat) →</button>
+          <a id="modalGrabBtn" href="#" target="_blank" rel="noopener" class="btn btn-grab btn-sm" style="width:100%;">🛵 Area Wonosobo? Pesan Instan via GrabFood</a>
         </div>
       </form>
     </div>

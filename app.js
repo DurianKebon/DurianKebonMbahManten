@@ -117,6 +117,10 @@
     document.getElementById("footerWa").href = `https://wa.me/${CFG.brand.whatsappNumber}`;
     document.getElementById("footerIg").href = CFG.brand.instagramUrl;
     document.getElementById("footerTt").href = CFG.brand.tiktokUrl;
+    ["heroGrabBtn", "shippingGrabBtn", "footerGrab", "modalGrabBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && CFG.brand.grabfoodUrl) el.href = CFG.brand.grabfoodUrl;
+    });
 
     // Default date for Dieng reservation = today
     const dateInput = document.getElementById("resDate");
@@ -344,7 +348,7 @@
 
     document.getElementById("cartTotalDisplay").textContent = formatIDR(getCartTotal());
 
-    // Cek apakah Mayar.id link sudah aktif
+    // Cek apakah Mayar.id sudah diaktifkan (mayarActive: true)
     const mayarUrl = resolveMayarLink();
     const payBtn = document.getElementById("payNowBtn");
     const statusNote = document.getElementById("paymentStatusNote");
@@ -352,12 +356,13 @@
       payBtn.textContent = "Bayar Otomatis via Mayar.id (QRIS / VA) →";
       statusNote.innerHTML = `✅ <strong>Mayar.id Aktif:</strong> Anda akan langsung diarahkan ke halaman bayar resmi QRIS / Virtual Account / E-Wallet.`;
     } else {
-      payBtn.textContent = "Lanjutkan Order & Dapatkan Link Bayar Mayar.id →";
-      statusNote.innerHTML = `💳 <strong>Info Pembayaran:</strong> Payment Gateway <strong>Mayar.id</strong> sedang dalam aktivasi akhir — pesanan Anda akan langsung terkirim rapi ke WhatsApp resmi kami untuk pengiriman link bayar &amp; cek ongkir bis/travel.`;
+      payBtn.textContent = "Pesan Sekarang via WhatsApp (Respon Cepat) →";
+      statusNote.innerHTML = `💬 <strong>Order via WhatsApp:</strong> Pesanan Anda langsung terkirim rapi ke Admin WhatsApp resmi (<strong>${CFG.brand.whatsappDisplay}</strong>) untuk konfirmasi stok, ongkir box bis/travel, &amp; pembayaran QRIS/Transfer.`;
     }
   }
 
   function resolveMayarLink() {
+    if (!CFG.payment.mayarActive) return "";
     if (state.cart.length === 1) {
       const specific = CFG.payment.mayarLinks[state.cart[0].id];
       if (specific) return specific;
@@ -383,7 +388,7 @@
       `*Pengiriman:* ${customer.method}`,
       customer.note ? `*Catatan:* ${customer.note}` : "",
       ``,
-      `Mohon konfirmasi stok & link pembayaran Mayar.id ya. Terima kasih!`,
+      `Mohon konfirmasi stok, ongkir box, dan pembayaran ya. Terima kasih!`,
     ].filter(Boolean);
 
     return encodeURIComponent(lines.join("\n"));
@@ -443,20 +448,23 @@
     }
   });
 
-  document.getElementById("waCheckoutBtn").addEventListener("click", () => {
-    if (state.cart.length === 0) {
-      alert("Silakan pilih minimal 1 varian durian atau paket hampers terlebih dahulu.");
-      return;
-    }
-    const customer = readCustomerForm();
-    if (!customer.name || !customer.city) {
-      alert("Mohon isi Nama Penerima dan Kota Tujuan terlebih dahulu.");
-      return;
-    }
-    trackEvent("Lead", { value: getCartTotal(), currency: "IDR" });
-    const waUrl = `https://wa.me/${CFG.brand.whatsappNumber}?text=${buildWhatsAppOrderText(customer)}`;
-    window.open(waUrl, "_blank", "noopener");
-  });
+  const waCheckoutBtn = document.getElementById("waCheckoutBtn");
+  if (waCheckoutBtn) {
+    waCheckoutBtn.addEventListener("click", () => {
+      if (state.cart.length === 0) {
+        alert("Silakan pilih minimal 1 varian durian atau paket hampers terlebih dahulu.");
+        return;
+      }
+      const customer = readCustomerForm();
+      if (!customer.name || !customer.city) {
+        alert("Mohon isi Nama Penerima dan Kota Tujuan terlebih dahulu.");
+        return;
+      }
+      trackEvent("Lead", { value: getCartTotal(), currency: "IDR" });
+      const waUrl = `https://wa.me/${CFG.brand.whatsappNumber}?text=${buildWhatsAppOrderText(customer)}`;
+      window.open(waUrl, "_blank", "noopener");
+    });
+  }
 
   // ==========================================================================
   // 7. FORM RESERVASI MAKAN DI KEBUN (WISATA DIENG)

@@ -21,6 +21,7 @@ window.MBAH_MANTEN_CONFIG = {
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Durian+Kebon+Mbah+Manten+Keseneng+Sinduagung+Selomerto+Wonosobo",
     instagramUrl: "https://www.instagram.com/kebon_durian_mbah_manten/",
     tiktokUrl: "https://www.tiktok.com/@durian.kebon.mbah",
+    grabfoodUrl: "https://grab.onelink.me/2695613898?pid=inappsharing&c=6-C8KDAXTEN8EKGA&is_retargeting=true&af_dp=grab%3A%2F%2Fopen%3FscreenType%3DGRABFOOD%26sourceID%3DA4pcqCZkS4%26merchantIDs%3D6-C8KDAXTEN8EKGA&af_force_deeplink=true&af_web_dp=https%3A%2F%2Fwww.grab.com%2Fdownload",
     grabfoodNote: "Tersedia juga di GrabFood (Area Wonosobo)",
   },
 
@@ -41,7 +42,9 @@ window.MBAH_MANTEN_CONFIG = {
   // Pengaturan Payment Gateway Mayar.id (Siap-Colok)
   payment: {
     providerName: "Mayar.id",
-    // Payment Link aktif dari Mayar.id (otomatis digunakan untuk semua checkout)
+    // Ubah ke `true` begitu verifikasi profil Mayar.id selesai!
+    // Selama `false`, seluruh checkout langsung diarahkan ke WhatsApp dengan invoice lengkap.
+    mayarActive: false,
     defaultMayarLink: "https://mayar.to/durian-kebon-mbah-manten",
     mayarLinks: {
       // Satuan
