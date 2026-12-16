@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brosur Hampers Natal — Durian Kebon Mbah Manten (Siap Cetak A5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #0a2419;
+      --emerald-mid: #133d2c;
+      --crimson: #8f1d1d;
+      --gold: #eab949;
+      --gold-dark: #b88416;
+      --cream: #fcf8ef;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #1b221e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 12px 48px;
+      color: var(--emerald);
+    }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .toolbar button {
+      background: linear-gradient(135deg, #f1c453, #d4a024);
+      color: #081812;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .toolbar span {
+      color: #d7e2dc;
+      font-size: 0.85rem;
+      align-self: center;
+    }
+
+    /* Lembar Brosur A5 (148mm x 210mm) */
+    .flyer {
+      width: 148mm;
+      min-height: 210mm;
+      background: var(--cream);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Header Natal Mewah */
+    .flyer-header {
+      background: radial-gradient(circle at 85% 15%, rgba(234, 185, 73, 0.28), transparent 45%),
+                  linear-gradient(155deg, var(--emerald) 0%, var(--emerald-mid) 68%, #2a1816 100%);
+      color: var(--white);
+      padding: 14px 16px 14px;
+      position: relative;
+      border-bottom: 3px solid var(--gold);
+    }
+    .top-ribbon {
+      display: inline-block;
+      background: var(--crimson);
+      color: #fff6db;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(234, 185, 73, 0.6);
+      margin-bottom: 8px;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--gold);
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    .header-title h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .header-title h1 span {
+      color: var(--gold);
+    }
+    .header-title p {
+      font-size: 10.5px;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.35;
+    }
+
+    /* Visual Strip */
+    .hero-strip {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 6px;
+      padding: 10px 14px 6px;
+    }
+    .hero-strip img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1.5px solid #e6d7b8;
+    }
+
+    /* Highlight Banner Khusus Penumpang Bis & Travel */
+    .bus-banner {
+      margin: 4px 14px 8px;
+      background: linear-gradient(90deg, var(--crimson), #b02525);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+
+    /* 4 Paket Hampers Grid */
+    .packages {
+      padding: 2px 14px 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pkg {
+      background: var(--white);
+      border: 1.5px solid #e6d9be;
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pkg.vip {
+      background: linear-gradient(160deg, #0d2a1e, #153f2e);
+      color: var(--white);
+      border-color: var(--gold);
+    }
+    .pkg-tag {
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--crimson);
+      margin-bottom: 2px;
+    }
+    .pkg.vip .pkg-tag { color: var(--gold); }
+    .pkg h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 13.5px;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+    .pkg-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+    .pkg.vip .pkg-price { color: var(--gold); }
+    .pkg-price del {
+      font-size: 9.5px;
+      font-weight: 600;
+      opacity: 0.55;
+      margin-left: 4px;
+    }
+    .pkg ul {
+      list-style: none;
+      font-size: 9.2px;
+      line-height: 1.35;
+      opacity: 0.92;
+    }
+    .pkg ul li::before {
+      content: "✓ ";
+      font-weight: 800;
+      color: var(--gold-dark);
+    }
+    .pkg.vip ul li::before { color: var(--gold); }
+
+    /* Garansi + Rute Kirim */
+    .benefits {
+      margin: 2px 14px 8px;
+      background: #f1e8d6;
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      text-align: center;
+      font-size: 9px;
+    }
+    .benefits strong {
+      display: block;
+      color: var(--emerald);
+      font-size: 9.5px;
+      margin-bottom: 1px;
+    }
+
+    /* Footer Kontak + QR + Kode Agen */
+    .flyer-footer {
+      margin-top: auto;
+      background: var(--emerald);
+      color: var(--white);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      border-top: 3px solid var(--gold);
+    }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .wa-big {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      margin-bottom: 3px;
+    }
+    .contact-info p {
+      font-size: 8.8px;
+      color: rgba(255,255,255,0.84);
+      line-height: 1.35;
+    }
+    .agent-box {
+      margin-top: 5px;
+      border: 1px dashed rgba(234, 185, 73, 0.7);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 8.5px;
+      color: #ffefc7;
+    }
+    .qr-wrap {
+      background: var(--white);
+      padding: 5px;
+      border-radius: 8px;
+      text-align: center;
+      color: var(--emerald);
+    }
+    .qr-wrap img {
+      width: 68px;
+      height: 68px;
+      display: block;
+    }
+    .qr-wrap small {
+      display: block;
+      font-size: 7.5px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    @media print {
+      @page { size: A5 portrait; margin: 0; }
+      body { background: none; padding: 0; }
+      .toolbar { display: none; }
+      .flyer { box-shadow: none; border-radius: 0; width: 148mm; height: 210mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button type="button" onclick="window.print()">🖨️ Cetak / Simpan PDF (Ukuran A5)</button>
+    <span>Tips: Saat Save as PDF, centang <strong>Background graphics</strong> &amp; Margins: <strong>None</strong></span>
+  </div>
+
+  <div class="flyer">
+    <!-- Header -->
+    <div class="flyer-header">
+      <div class="top-ribbon">🎄 Edisi Spesial Hampers Natal &amp; Tahun Baru • Stok Panen Raya</div>
+      <div class="header-row">
+        <img src="assets/images/logo-mbah-manten.jpg" alt="Logo Durian Kebon Mbah Manten" class="logo-circle" />
+        <div class="header-title">
+          <h1>Hampers <span>Durian Premium</span><br />Asli Kebun Wonosobo</h1>
+          <p>Kirim kado Natal paling berkesan untuk keluarga, bos &amp; relasi! Dipetik matang pohon langsung dari <strong>Dusun Keseneng, Selomerto</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual Strip -->
+    <div class="hero-strip">
+      <img src="assets/images/hampers-natal-poster.jpg" alt="Hampers Natal Durian Sultan Mbah Manten" style="object-position: center 72%;" />
+      <img src="assets/images/musang-king.jpg" alt="Durian Musang King Tebal Kuning" />
+    </div>
+
+    <!-- Banner Khusus Bis & Travel -->
+    <div class="bus-banner">
+      🚌 KHUSUS PENUMPANG BIS &amp; TRAVEL: Siap Antar ke Agen/Terminal atau Kirim Box ke Jakarta, Bandung, Semarang, Jogja &amp; Surabaya!
+    </div>
+
+    <!-- 4 Paket Hampers Natal -->
+    <div class="packages">
+      <div class="pkg">
+        <div>
+          <div class="pkg-tag">🎁 Paket 1 • Hemat ±3 kg</div>
+          <h2>Hampers Lokal Super</h2>
+          <div class="pkg-price">Rp 350.000 <del>400rb</del></div>
+          <ul>
+            <li>2 buah Durian Lokal Super (±3 kg)</li>
+            <li>Box Pengiriman Aman &amp; Rapi</li>
+            <li>Pita Natal &amp; Kartu Ucapan Custom</li>
+            <li>Garansi 100% Durian Diganti</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <div>
+          <div class="pkg-tag">⭐ Paket 2 • Favorit ±3 kg</div>
+          <h2>Hampers Keseneng Klasik</h2>
+          <div class="pkg-price">Rp 475.000 <del>540rb</del></div>
+          <ul>
+            <li>2 glundung Lokal Premium (±3 kg)</li>
+            <li>Box Eksklusif Mbah Manten</li>
+            <li>Pita Emas Natal &amp; Kartu Ucapan</li>
+            <li>Garansi 100% Durian Diganti</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pkg vip">
+        <div>
+          <div class="pkg-tag">🔥 Best Seller • ±7,5 kg</div>
+          <h2>Hampers Trio Nusantara</h2>
+          <div class="pkg-price">Rp 1.750.000 <del>1,95jt</del></div>
+          <ul>
+            <li>1 Bawor + 1 Masmuar + 1 Musang King</li>
+            <li>Bobot riil premium ±2,5 kg / buah</li>
+            <li>Keranjang/Box Premium + Kartu Natal</li>
+            <li>Video QC Timbang + Garansi 100%</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pkg vip">
+        <div>
+          <div class="pkg-tag">👑 VVIP Edition • ±7,5 kg</div>
+          <h2>Hampers Sultan Mbah Manten</h2>
+          <div class="pkg-price">Rp 2.750.000 <del>3,1jt</del></div>
+          <ul>
+            <li>1 Duri Hitam + 1 Musang King + 1 Masmuar</li>
+            <li>Grade A pilihan (±2,5 kg / buah)</li>
+            <li>Box Eksklusif + Pita Emas + Kartu Natal</li>
+            <li>Prioritas Kirim Bis/Travel + Video QC</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Strip -->
+    <div class="benefits">
+      <div><strong>🛡️ Garansi 100%</strong>Mentah/busuk? Ganti baru!</div>
+      <div><strong>📦 Packing Box Aman</strong>Titip Bis Malam / Travel</div>
+      <div><strong>🌳 Makan di Kebun</strong>Buka 10.00–22.00 WIB</div>
+    </div>
+
+    <!-- Footer -->
+    <div class="flyer-footer">
+      <div class="contact-info">
+        <h3>Pesan Cepat &amp; Booking Stok (Kuota Terbatas):</h3>
+        <div class="wa-big">📲 WA: 0851-2676-5158</div>
+        <p>📍 Dusun Keseneng, Sinduagung, Selomerto, Wonosobo • ⭐ 5.0 Google Maps<br />
+           🌐 duriankebon.github.io/DurianKebonMbahManten • 🛵 Ready GrabFood</p>
+        <div class="agent-box">
+          <strong>🎟️ KODE AGEN / BIS:</strong> ___________________ &nbsp;|&nbsp; <em>Tunjukkan brosur ini untuk BONUS Kartu Ucapan Natal!</em>
+        </div>
+      </div>
+      <div class="qr-wrap">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=https%3A%2F%2Fduriankebon.github.io%2FDurianKebonMbahManten%2F" alt="QR Code Website Durian Kebon Mbah Manten" />
+        <small>SCAN KATALOG</small>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
