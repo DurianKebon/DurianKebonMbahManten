@@ -72,14 +72,26 @@
 
       <!-- TAB STOK MASUK -->
       <div class="tab" id="tab-masuk" hidden>
-        <form class="card form" id="stockInForm">
+        <div class="card">
           <h2>📦 Terima Stok Masuk</h2>
-          <label>Produk<select name="produkId" required></select></label>
-          <label>Jumlah <span class="unit-hint"></span><input name="qty" type="number" inputmode="decimal" step="0.001" min="0" required /></label>
-          <label>Asal kiriman<input name="sumber" placeholder="cth: Kebun Keseneng / Supplier Pak X" /></label>
-          <label>Catatan<input name="catatan" placeholder="opsional" /></label>
-          <button class="btn primary block" type="submit">Simpan Stok Masuk</button>
-        </form>
+          <p class="muted" style="margin:0 0 10px;font-size:.85rem;">Ketuk jenis durian → isi jumlah → <b>Tambahkan</b>. Setelah semua masuk daftar, tekan <b>Simpan</b>.</p>
+          <div class="chips" id="inChips">
+            <button class="chip active" data-cat="all">Semua</button>
+            <button class="chip" data-cat="lokal">Lokal /butir</button>
+            <button class="chip" data-cat="premium">Premium /kg</button>
+            <button class="chip" data-cat="olahan">Es Krim</button>
+          </div>
+          <div class="grid" id="inGrid"></div>
+        </div>
+        <div class="card" id="inDraftCard">
+          <h3>Daftar yang akan disimpan</h3>
+          <div id="inDraftList" class="list"></div>
+          <label class="muted" style="display:block;margin-top:10px;">Asal kiriman
+            <input id="inSumber" placeholder="cth: Kebun Keseneng / Supplier Pak X" style="width:100%;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);color:var(--ink);margin-top:4px;" /></label>
+          <label class="muted" style="display:block;margin-top:8px;">Catatan
+            <input id="inCatatan" placeholder="opsional" style="width:100%;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);color:var(--ink);margin-top:4px;" /></label>
+          <button class="btn primary block" id="inSaveBtn" style="margin-top:12px;" disabled>Simpan Stok Masuk</button>
+        </div>
         <div class="card"><h3>Stok masuk & mutasi hari ini</h3><div id="movesList" class="list"></div></div>
       </div>
 

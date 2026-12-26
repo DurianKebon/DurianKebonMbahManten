@@ -259,6 +259,8 @@
       sel.innerHTML = S.stans.map((s) => `<option value="${esc(s.kode)}" ${s.kode === S.stan ? "selected" : ""}>${esc(s.nama)}${s.status !== "AKTIF" ? " (" + esc(s.status) + ")" : ""}</option>`).join("");
     }
     renderProducts();
+    renderInGrid();
+    renderInDraft();
     renderProductSelects();
     renderCartBar();
     renderRekap();
@@ -406,6 +408,93 @@
       renderProducts();
       renderCartBar();
     };
+  }
+
+
+  // ----- Stok masuk: kotak menu + daftar draft -----
+  S.inCat = "all";
+  S.inDraft = [];
+  function renderInGrid() {
+    const list = activeProducts().filter((p) => S.inCat === "all" || p.kategori === S.inCat);
+    $("#inGrid").innerHTML = list.length ? list.map((p) => {
+      const stock = S.stock[p.id] || 0;
+      const add = S.inDraft.filter((d) => d.id === p.id).reduce((a, d) => a + d.qty, 0);
+      return `<button class="prod" data-id="${esc(p.id)}">
+        ${add ? `<span class="badge">+${esc(fmtQty(round3(add), p.satuan).replace(" " + p.satuan, ""))}</span>` : ""}
+        <b>${esc(p.nama)}</b>
+        <div><div class="price">${rp(p.harga)}<small class="muted"> /${esc(p.satuan)}</small></div>
+        <div class="stk ${stock <= 0 ? "low" : ""}">Stok: ${esc(fmtQty(stock, p.satuan))}</div></div>
+      </button>`;
+    }).join("") : `<p class="muted">Belum ada produk di kategori ini.</p>`;
+  }
+  function renderInDraft() {
+    const d = S.inDraft;
+    $("#inDraftList").innerHTML = d.length ? d.map((x) => `
+      <div class="item"><div>${esc(x.nama)}<small>${rp(x.harga)} /${esc(x.satuan)} • nilai ${rp(Math.round(x.harga * x.qty))}</small></div>
+      <div class="r pos"><b>+${esc(fmtQty(x.qty, x.satuan))}</b><br><button class="btn small danger" data-indel="${esc(x.key)}">Hapus</button></div></div>`).join("")
+      : `<div class="empty">Belum ada. Ketuk kotak durian di atas.</div>`;
+    $("#inSaveBtn").disabled = !d.length;
+    $("#inSaveBtn").textContent = d.length ? `Simpan ${d.length} item Stok Masuk` : "Simpan Stok Masuk";
+  }
+  function openInModal(p) {
+    const isKg = p.satuan === "kg";
+    let qty = isKg ? 0 : 1;
+    const presets = isKg ? [1, 2, 5, 10, 20, 50] : [1, 5, 10, 20, 50, 100];
+    openModal("Stok masuk: " + p.nama, `
+      <div class="qty-display">+<span id="iQty">${qty}</span> <small>${esc(p.satuan)}</small></div>
+      <div class="sub-display">${rp(p.harga)} /${esc(p.satuan)} • stok sekarang ${esc(fmtQty(S.stock[p.id] || 0, p.satuan))}</div>
+      ${isKg
+        ? `<label class="muted" style="display:block;margin-bottom:8px;">Berat (kg)
+             <input id="iKg" type="number" inputmode="decimal" step="0.01" min="0" placeholder="cth: 12.5" style="width:100%;padding:14px;border-radius:10px;background:var(--bg);border:1px solid var(--border);color:var(--ink);font-size:1.3rem;margin-top:4px;" /></label>`
+        : `<div class="stepper"><button id="iMinus">−</button><input id="iNum" type="number" inputmode="numeric" min="1" value="1" style="text-align:center;font-size:1.2rem;background:var(--bg);border:1px solid var(--border);color:var(--ink);border-radius:10px;" /><button id="iPlus">+</button></div>`}
+      <div class="presets">${presets.map((v) => `<button data-ip="${v}">${v} ${esc(p.satuan)}</button>`).join("")}</div>
+      <button class="btn primary block" id="iAdd">Tambahkan</button>`);
+    const upd = () => { $("#iQty").textContent = isKg ? qty.toLocaleString("id-ID", { maximumFractionDigits: 3 }) : qty; };
+    if (isKg) {
+      const inp = $("#iKg");
+      inp.addEventListener("input", () => { qty = round3(inp.value); upd(); });
+      setTimeout(() => inp.focus(), 50);
+    } else {
+      const num = $("#iNum");
+      const set = (v) => { qty = Math.max(1, Math.round(Number(v) || 1)); num.value = qty; upd(); };
+      $("#iMinus").onclick = () => set(qty - 1);
+      $("#iPlus").onclick = () => set(qty + 1);
+      num.addEventListener("input", () => { qty = Math.max(0, Math.round(Number(num.value) || 0)); upd(); });
+    }
+    $$("[data-ip]", $("#modalBody")).forEach((b) => (b.onclick = () => {
+      qty = Number(b.dataset.ip);
+      if (isKg) $("#iKg").value = qty; else $("#iNum").value = qty;
+      upd();
+    }));
+    $("#iAdd").onclick = () => {
+      if (!(qty > 0)) return toast("Isi jumlah dulu", true);
+      S.inDraft.push({ key: uid(), id: p.id, nama: p.nama, satuan: p.satuan, harga: p.harga, qty });
+      closeModal();
+      renderInGrid(); renderInDraft();
+    };
+  }
+  async function saveInDraft() {
+    if (!S.inDraft.length) return;
+    const sumber = $("#inSumber").value.trim();
+    const catatan = $("#inCatatan").value.trim();
+    const btn = $("#inSaveBtn");
+    btn.disabled = true; btn.textContent = "Menyimpan…";
+    let ok = 0, offline = 0;
+    try {
+      while (S.inDraft.length) {
+        const x = S.inDraft[0];
+        const payload = { produkId: x.id, qty: x.qty, sumber, catatan: [catatan, "@" + rp(x.harga) + "/" + x.satuan].filter(Boolean).join(" "), clientId: x.key };
+        const r = await submitOp("stockIn", payload, { [x.id]: x.qty });
+        if (r.online) ok++; else offline++;
+        S.inDraft.shift();
+      }
+      toast(offline ? `${ok} tersimpan, ${offline} antre offline` : `${ok} item stok masuk tersimpan`);
+      $("#inSumber").value = ""; $("#inCatatan").value = "";
+      if (!offline) refresh(true); else renderAll();
+    } catch (err) {
+      toast(err.message, true);
+      renderInGrid(); renderInDraft();
+    }
   }
 
   // ----- Checkout -----
@@ -653,19 +742,24 @@
 
     $$("select[name=produkId]").forEach((s) => s.addEventListener("change", () => updateUnitHint(s)));
 
-    $("#stockInForm").onsubmit = async (e) => {
-      e.preventDefault();
-      const f = Object.fromEntries(new FormData(e.target));
-      const p = product(f.produkId);
-      const qty = Number(f.qty);
-      if (!p || !(qty > 0)) return toast("Lengkapi produk & jumlah", true);
-      try {
-        const r = await submitOp("stockIn", f, { [p.id]: qty });
-        toast(r.online ? `Stok masuk +${fmtQty(qty, p.satuan)} tersimpan` : "Offline: disimpan, terkirim saat online");
-        e.target.reset(); updateUnitHint($("select[name=produkId]", e.target));
-        if (r.online) refresh(true); else renderAll();
-      } catch (err) { toast(err.message, true); }
-    };
+    $("#inChips").addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      S.inCat = b.dataset.cat;
+      $$("#inChips .chip").forEach((x) => x.classList.toggle("active", x === b));
+      renderInGrid();
+    });
+    $("#inGrid").addEventListener("click", (e) => {
+      const b = e.target.closest(".prod");
+      if (b) openInModal(product(b.dataset.id));
+    });
+    $("#inDraftList").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-indel]");
+      if (!b) return;
+      S.inDraft = S.inDraft.filter((x) => x.key !== b.dataset.indel);
+      renderInGrid(); renderInDraft();
+    });
+    $("#inSaveBtn").onclick = saveInDraft;
 
     $("#warrantyType").addEventListener("click", (e) => {
       const b = e.target.closest("button");
