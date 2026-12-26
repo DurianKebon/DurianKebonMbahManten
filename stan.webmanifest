@@ -1,0 +1,18 @@
+{
+  "name": "Stok & Kasir Stan — Kebon Durian Mbah Manten",
+  "short_name": "Stan Mbah Manten",
+  "description": "Pencatatan stok durian masuk, penjualan, dan garansi per stan.",
+  "id": "./stan.html",
+  "start_url": "./stan.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1a14",
+  "theme_color": "#0D261C",
+  "lang": "id",
+  "icons": [
+    { "src": "assets/images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

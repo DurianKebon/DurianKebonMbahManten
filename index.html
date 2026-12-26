@@ -382,6 +382,8 @@
             <li><a href="#hampers">4 Paket Hampers Eksklusif</a></li>
             <li><a href="#pengiriman">Pengiriman Box &amp; Garansi</a></li>
             <li><a href="#reservasi-dieng">Reservasi Wisata Dieng</a></li>
+            <li><a href="kasir.html">📱 Portal Kasir Tablet (Pasar Durian / Kebun)</a></li>
+            <li><a href="pembukuan.html">📊 Pembukuan Pusat Owner (PIN)</a></li>
           </ul>
         </div>
         <div>
@@ -547,14 +549,33 @@
         </div>
 
         <div style="display:grid;gap:10px;">
-          <button type="submit" class="btn btn-gold" id="payNowBtn" style="width:100%;">Pesan Sekarang via WhatsApp (Respon Cepat) →</button>
+          <button type="submit" class="btn btn-gold" id="payNowBtn" style="width:100%;">Bayar Instan via QRIS Dinamis →</button>
+          <button type="button" class="btn btn-outline-dark btn-sm" id="waCheckoutBtn" style="width:100%;">Tanya Ongkir Dulu via WhatsApp</button>
           <a id="modalGrabBtn" href="#" target="_blank" rel="noopener" class="btn btn-grab btn-sm" style="width:100%;">🛵 Area Wonosobo? Pesan Instan via GrabFood</a>
         </div>
       </form>
+
+      <!-- Tampilan Layar QRIS Dinamis langsung di Modal Checkout Website -->
+      <div id="webQrisStep" style="display:none;margin-top:14px;padding:16px;border-radius:14px;background:#fdfbf7;border:2px solid var(--gold-500);text-align:center;">
+        <div style="font-size:0.78rem;font-weight:800;letter-spacing:0.06em;color:var(--emerald-900);margin-bottom:4px;">QRIS DINAMIS • SEMUA BANK &amp; E-WALLET</div>
+        <strong id="webQrisInvoiceLabel" style="display:block;font-size:0.9rem;color:var(--ink-700);margin-bottom:8px;">Nota: MM-WEB-001</strong>
+        <div id="webQrisSvgBox" style="width:220px;height:220px;margin:0 auto 10px;background:#fff;padding:8px;border-radius:10px;border:1px solid var(--ivory-200);"></div>
+        <div id="webQrisAmountLabel" style="font-size:1.35rem;font-weight:800;color:var(--emerald-900);margin-bottom:6px;">Rp 0</div>
+        <p id="webQrisDemoNote" style="font-size:0.78rem;color:var(--ink-500);margin-bottom:12px;">
+          Scan QRIS di atas dengan BCA, BRI, Mandiri, BNI, GoPay, OVO, DANA, atau ShopeePay (nominal otomatis terkunci), lalu klik tombol konfirmasi di bawah agar pesanan langsung tercatat di Pembukuan &amp; dikirim ke Admin.
+        </p>
+        <div style="display:grid;gap:8px;">
+          <button type="button" class="btn btn-gold" id="confirmWebQrisBtn" style="width:100%;">✓ Saya Sudah Scan &amp; Bayar — Konfirmasi Pesanan</button>
+          <button type="button" class="btn btn-outline-dark btn-sm" id="backFromWebQrisBtn" style="width:100%;">← Kembali Ubah Data Pengiriman</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <script src="config.js"></script>
+  <script src="assets/js/pos-qris-core.js"></script>
+  <script src="assets/js/qr-svg.js"></script>
+  <script src="assets/js/pos-storage-sync.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

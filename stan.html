@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#0D261C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Stan Mbah Manten" />
+  <title>Stok &amp; Kasir Stan — Kebon Durian Mbah Manten</title>
+  <link rel="manifest" href="stan.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/images/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+  <link rel="stylesheet" href="assets/css/stan.css" />
+</head>
+<body>
+  <!-- ================= LOGIN ================= -->
+  <section id="loginScreen" class="screen login-screen">
+    <div class="login-card">
+      <img src="assets/images/logo-mbah-manten.jpg" alt="Logo Mbah Manten" class="login-logo" />
+      <h1>Stok &amp; Kasir Stan</h1>
+      <p class="muted">Kebon Durian Mbah Manten</p>
+      <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+      <p class="error" id="loginError"></p>
+      <div class="pin-pad" id="pinPad">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="del" class="ghost">⌫</button><button data-k="0">0</button><button data-k="ok" class="ok">Masuk</button>
+      </div>
+      <button class="link" id="serverBtn">⚙ Atur Server</button>
+      <button class="link" id="installBtn" hidden>⬇ Install Aplikasi di HP</button>
+    </div>
+  </section>
+
+  <!-- ================= APP ================= -->
+  <section id="appScreen" class="screen" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/images/logo-mbah-manten.jpg" alt="" />
+        <div>
+          <strong id="stanTitle">Stan</strong>
+          <small id="userLabel">-</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <select id="stanSelect" hidden aria-label="Pilih stan"></select>
+        <span class="sync-pill" id="syncPill" title="Status sinkron">●</span>
+        <button class="icon-btn" id="refreshBtn" aria-label="Muat ulang">⟳</button>
+        <button class="icon-btn" id="logoutBtn" aria-label="Keluar">⎋</button>
+      </div>
+    </header>
+
+    <div class="banner" id="soonBanner" hidden>Stan ini berstatus <b>SEGERA BUKA</b>. Transaksi tetap bisa dicatat untuk persiapan.</div>
+
+    <main class="content">
+      <!-- TAB JUAL -->
+      <div class="tab" id="tab-jual">
+        <div class="chips" id="catChips">
+          <button class="chip active" data-cat="all">Semua</button>
+          <button class="chip" data-cat="lokal">Lokal /butir</button>
+          <button class="chip" data-cat="premium">Premium /kg</button>
+          <button class="chip" data-cat="olahan">Es Krim</button>
+        </div>
+        <div class="grid" id="productGrid"></div>
+        <div class="cart-bar" id="cartBar" hidden>
+          <div><small id="cartCount">0 item</small><strong id="cartTotal">Rp 0</strong></div>
+          <button class="btn primary" id="openCartBtn">Bayar →</button>
+        </div>
+      </div>
+
+      <!-- TAB STOK MASUK -->
+      <div class="tab" id="tab-masuk" hidden>
+        <form class="card form" id="stockInForm">
+          <h2>📦 Terima Stok Masuk</h2>
+          <label>Produk<select name="produkId" required></select></label>
+          <label>Jumlah <span class="unit-hint"></span><input name="qty" type="number" inputmode="decimal" step="0.001" min="0" required /></label>
+          <label>Asal kiriman<input name="sumber" placeholder="cth: Kebun Keseneng / Supplier Pak X" /></label>
+          <label>Catatan<input name="catatan" placeholder="opsional" /></label>
+          <button class="btn primary block" type="submit">Simpan Stok Masuk</button>
+        </form>
+        <div class="card"><h3>Stok masuk & mutasi hari ini</h3><div id="movesList" class="list"></div></div>
+      </div>
+
+      <!-- TAB GARANSI -->
+      <div class="tab" id="tab-garansi" hidden>
+        <form class="card form" id="warrantyForm">
+          <h2>🛡 Garansi / Buah Rusak</h2>
+          <div class="seg" id="warrantyType">
+            <button type="button" class="active" data-v="GARANSI">Garansi (ganti buah)</button>
+            <button type="button" data-v="RUSAK">Rusak / Busuk di stan</button>
+          </div>
+          <label>Produk<select name="produkId" required></select></label>
+          <label>Jumlah <span class="unit-hint"></span><input name="qty" type="number" inputmode="decimal" step="0.001" min="0" required /></label>
+          <label>Alasan
+            <select name="alasan">
+              <option>Asam / mentah</option><option>Busuk saat dibuka</option><option>Hambar</option>
+              <option>Ulat / rusak dalam</option><option>Jatuh / pecah</option><option>Lainnya</option>
+            </select>
+          </label>
+          <label>No. Nota terkait<input name="ref" placeholder="opsional" /></label>
+          <label>Catatan<input name="catatan" placeholder="opsional" /></label>
+          <button class="btn warn block" type="submit">Catat &amp; Potong Stok</button>
+        </form>
+      </div>
+
+      <!-- TAB REKAP -->
+      <div class="tab" id="tab-rekap" hidden>
+        <div class="kpis">
+          <div class="kpi"><small>Omzet hari ini</small><strong id="kOmzet">Rp 0</strong><span id="kNota">0 nota</span></div>
+          <div class="kpi"><small>Tunai (setor)</small><strong id="kTunai">Rp 0</strong><span id="kTransfer">Transfer Rp 0</span></div>
+        </div>
+        <div class="card"><h3>Sisa stok stan</h3><div id="stockList" class="list"></div></div>
+        <div class="card"><h3>Nota hari ini</h3><div id="salesList" class="list"></div></div>
+      </div>
+
+      <!-- TAB ADMIN (OWNER) -->
+      <div class="tab" id="tab-admin" hidden>
+        <div class="card">
+          <h3>📊 Laporan semua stan</h3>
+          <div class="row2">
+            <label>Dari<input type="date" id="repFrom" /></label>
+            <label>Sampai<input type="date" id="repTo" /></label>
+          </div>
+          <button class="btn primary block" id="repBtn">Tampilkan Laporan</button>
+          <div id="reportOut"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>🏪 Titik Stan &amp; PIN Kasir</h3><button class="btn small" id="addStanBtn">+ Stan</button></div>
+          <div id="stanAdminList" class="list"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>🍈 Produk &amp; Harga</h3><button class="btn small" id="addProdBtn">+ Produk</button></div>
+          <div id="prodAdminList" class="list"></div>
+        </div>
+        <div class="card">
+          <h3>🔐 Ganti PIN Owner</h3>
+          <form class="form" id="ownerPinForm">
+            <div class="row2">
+              <label>PIN lama<input name="oldPin" type="password" inputmode="numeric" required /></label>
+              <label>PIN baru<input name="newPin" type="password" inputmode="numeric" required /></label>
+            </div>
+            <button class="btn block" type="submit">Simpan PIN Owner</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav">
+      <button data-tab="jual" class="active"><span>🛒</span>Jual</button>
+      <button data-tab="masuk"><span>📦</span>Stok Masuk</button>
+      <button data-tab="garansi"><span>🛡</span>Garansi</button>
+      <button data-tab="rekap"><span>📊</span>Rekap</button>
+      <button data-tab="admin" id="adminNavBtn" hidden><span>⚙</span>Admin</button>
+    </nav>
+  </section>
+
+  <!-- ================= MODAL ================= -->
+  <div class="modal" id="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head"><h3 id="modalTitle"></h3><button class="icon-btn" id="modalClose" aria-label="Tutup">✕</button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="stan-config.js"></script>
+  <script src="assets/js/stan-app.js"></script>
+</body>
+</html>

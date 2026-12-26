@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <title>Pembukuan Pusat &amp; Rekap QRIS — Kebon Durian Mbah Manten</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo-mbah-manten.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/pos-system.css" />
+</head>
+<body>
+
+  <!-- PIN GATE MODAL FOR OWNER PRIVACY -->
+  <div class="pos-modal-backdrop open" id="pinGateModal" role="dialog" aria-modal="true" aria-labelledby="pinGateTitle">
+    <div class="pos-modal" style="max-width:380px;">
+      <div class="pos-modal-head">
+        <h3 id="pinGateTitle">Kunci Pembukuan Owner</h3>
+      </div>
+      <div class="pos-modal-body">
+        <form id="pinGateForm">
+          <div class="form-field">
+            <label for="ownerPinInput">Masukkan PIN Owner (Default: 1234)</label>
+            <input type="password" id="ownerPinInput" class="mono" inputmode="numeric" required placeholder="••••" autofocus />
+            <small id="pinErrorMsg" style="color:var(--danger);display:none;">PIN salah. Coba lagi.</small>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;">
+            <a href="kasir.html" class="btn-pos-secondary" style="text-decoration:none;">← Ke Kasir</a>
+            <button type="submit" class="btn-pos-primary">Buka Pembukuan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPBAR -->
+  <header class="pos-topbar">
+    <div class="pos-brand">
+      <img src="assets/images/logo-mbah-manten.jpg" alt="Logo Durian Kebon Mbah Manten" />
+      <div class="pos-brand-title">
+        <strong>PEMBUKUAN TERPUSAT • MBAH MANTEN</strong>
+        <small id="cloudSyncSubtitle">Dual-Sync: Penyimpanan Lokal Tablet + Google Sheets</small>
+      </div>
+    </div>
+
+    <div class="pos-controls">
+      <a href="kasir.html" class="btn-tool">← Buka Kasir Tablet</a>
+      <a href="index.html" class="btn-tool">Website Utama</a>
+      <button type="button" id="syncNowBtn" class="btn-tool">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+        <span id="syncNowLabel">Sinkron Google Sheets</span>
+      </button>
+      <button type="button" id="openHppDbBtn" class="btn-tool" style="border-color:var(--signal);color:var(--signal);">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        <span>Database Harga Beli (HPP)</span>
+      </button>
+      <button type="button" id="exportCsvBtn" class="btn-tool" style="border-color:var(--accent);color:var(--accent);">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        <span>Download Excel (.CSV)</span>
+      </button>
+      <button type="button" id="ledgerThemeBtn" class="btn-tool">Ganti Tema</button>
+      <button type="button" id="changePinBtn" class="btn-tool">Ubah PIN</button>
+    </div>
+  </header>
+
+  <main class="ledger-container" id="ledgerMainContent" style="visibility:hidden;">
+    <!-- FILTER BAR -->
+    <div class="filter-toolbar">
+      <select id="periodFilter" class="pill-select">
+        <option value="today">Hari Ini</option>
+        <option value="7days">7 Hari Terakhir</option>
+        <option value="month" selected>Bulan Ini</option>
+        <option value="all">Semua Waktu</option>
+      </select>
+
+      <select id="locationFilter" class="pill-select">
+        <option value="ALL">Semua Lokasi (Pasar Durian + Kebun + Online)</option>
+      </select>
+
+      <select id="methodFilter" class="pill-select">
+        <option value="ALL">Semua Metode (QRIS + Tunai)</option>
+        <option value="QRIS">Khusus QRIS</option>
+        <option value="TUNAI">Khusus Tunai</option>
+      </select>
+
+      <input type="search" id="searchInvoiceInput" class="pill-select" placeholder="Cari Nota / Nama Pembeli..." style="min-width:220px;" />
+
+      <button type="button" id="seedDemoDataBtn" class="btn-tool" style="margin-left:auto;">
+        + Isi Contoh Transaksi Simulasi
+      </button>
+    </div>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid" aria-label="Ringkasan Keuangan">
+      <article class="kpi-card">
+        <small>Omzet Kotor (Lunas)</small>
+        <strong id="kpiGrossOmzet">Rp 0</strong>
+        <span class="kpi-sub" id="kpiTxCount">0 transaksi lunas</span>
+      </article>
+      <article class="kpi-card">
+        <small>Masuk via QRIS vs Tunai</small>
+        <strong id="kpiQrisTotal">Rp 0</strong>
+        <span class="kpi-sub" id="kpiCashTotal">Tunai: Rp 0</span>
+      </article>
+      <article class="kpi-card">
+        <small>Bersih Rekening &amp; Hemat MDR</small>
+        <strong id="kpiTakeHome">Rp 0</strong>
+        <span class="kpi-sub" id="kpiSavedMdr">Hemat Rp 0 vs Payment Gateway 0,7%</span>
+      </article>
+      <article class="kpi-card">
+        <small>Laba Bersih (Setelah Modal HPP)</small>
+        <strong id="kpiNetProfit">Rp 0</strong>
+        <span class="kpi-sub" id="kpiCostInfo">Total Modal HPP: Rp 0</span>
+      </article>
+      <article class="kpi-card">
+        <small>Total Tonase Durian Terjual</small>
+        <strong id="kpiTotalKg">0,00 kg</strong>
+        <span class="kpi-sub" id="kpiUnsyncedInfo">0 antrean cloud</span>
+      </article>
+    </section>
+
+    <!-- BREAKDOWN PER LOKASI & PER VARIAN -->
+    <section class="ledger-panels-2col">
+      <div class="ledger-box">
+        <h2>
+          <span>Omzet per Lokasi (Pasar Durian vs Kebun vs Lainnya)</span>
+        </h2>
+        <div id="locationBreakdownWrap"></div>
+      </div>
+
+      <div class="ledger-box">
+        <h2>
+          <span>Penjualan Terlaris per Varian / Hampers</span>
+        </h2>
+        <div id="variantBreakdownWrap"></div>
+      </div>
+    </section>
+
+    <!-- TABEL JURNAL TRANSAKSI LENGKAP -->
+    <section class="ledger-box">
+      <h2>
+        <span>Jurnal Pembukuan Detail</span>
+        <small id="tableCountInfo" class="mono" style="color:var(--mute);font-weight:500;">0 baris</small>
+      </h2>
+
+      <div class="table-scroll">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Waktu &amp; No. Nota</th>
+              <th>Lokasi &amp; Kasir</th>
+              <th>Pembeli</th>
+              <th>Rincian Durian</th>
+              <th>Bobot</th>
+              <th>Metode</th>
+              <th>Total Bayar</th>
+              <th>Laba (Margin)</th>
+              <th>Cloud</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DATABASE HARGA BELI (HPP) & HARGA JUAL MANUAL -->
+  <div class="pos-modal-backdrop" id="hppDbModal" role="dialog" aria-modal="true" aria-labelledby="hppModalTitle">
+    <div class="pos-modal wide" style="max-width:920px;">
+      <div class="pos-modal-head">
+        <div>
+          <h3 id="hppModalTitle">Database Master Harga Beli (Modal/HPP) &amp; Harga Jual</h3>
+          <small style="color:var(--mute);">Isi Harga Beli manual kapan saja (atau ubah harga Es Teler Durian yang menyusul). Laba otomatis terhitung!</small>
+        </div>
+        <button type="button" class="btn-icon-sq" id="closeHppModalBtn" aria-label="Tutup">×</button>
+      </div>
+      <div class="pos-modal-body">
+        <div class="table-scroll" style="margin-bottom:14px;">
+          <table class="ledger-table" style="min-width:680px;">
+            <thead>
+              <tr>
+                <th>Menu / Varian</th>
+                <th>Kategori</th>
+                <th>Satuan</th>
+                <th>Harga Beli / Modal (Rp)</th>
+                <th>Harga Jual Kasir (Rp)</th>
+                <th>Margin / Untung</th>
+              </tr>
+            </thead>
+            <tbody id="hppTableBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-pos-secondary" id="exportCatalogCsvBtn">Download CSV Database Produk &amp; HPP</button>
+          <button type="button" class="btn-pos-primary" id="saveAllHppBtn">Simpan Semua Harga Beli &amp; Harga Jual</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="assets/js/pos-qris-core.js"></script>
+  <script src="assets/js/qr-svg.js"></script>
+  <script src="assets/js/pos-storage-sync.js"></script>
+  <script src="assets/js/pembukuan-app.js"></script>
+</body>
+</html>

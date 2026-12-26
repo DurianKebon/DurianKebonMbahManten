@@ -39,11 +39,13 @@ window.MBAH_MANTEN_CONFIG = {
     googleTagId: "",         // Contoh: "G-XXXXXXXXXX" atau "AW-XXXXXXXXXX"
   },
 
-  // Pengaturan Payment Gateway Mayar.id (Siap-Colok)
+  // Pengaturan Payment Gateway Mayar.id & Sistem Kasir QRIS Dinamis 0% MDR
   payment: {
-    providerName: "Mayar.id",
-    // Ubah ke `true` begitu verifikasi profil Mayar.id selesai!
-    // Selama `false`, seluruh checkout langsung diarahkan ke WhatsApp dengan invoice lengkap.
+    providerName: "QRIS Dinamis Mbah Manten",
+    // Mode Checkout Website:
+    // - true  : Munculkan QRIS Dinamis Instan langsung di layar pembeli + catat ke Pembukuan Otomatis
+    // - false : Gunakan Mayar.id (jika mayarActive: true) atau fallback ke WhatsApp
+    instantQrisCheckout: true,
     mayarActive: false,
     defaultMayarLink: "https://mayar.to/durian-kebon-mbah-manten",
     mayarLinks: {
@@ -62,6 +64,125 @@ window.MBAH_MANTEN_CONFIG = {
       // DP Reservasi Makan di Kebun / Wisatawan Dieng
       "reservasi-vip-dieng": "",
     },
+  },
+
+  // Pengaturan Kasir Tablet (Pasar Durian / Kebun / Keliling) & Pembukuan Google Sheets
+  pos: {
+    merchantLabel: "KEBON DURIAN MBAH MANTEN",
+    // Tempel String QRIS Statis resmi Bank/GoPay Merchant (Kategori UMI = MDR 0% s/d Rp 500rb, >500rb hanya 0,3%).
+    // Bisa juga di-upload langsung lewat foto stiker QRIS di halaman kasir.html -> Pengaturan!
+    qrisStaticBase: "",
+    // URL Web App Google Apps Script untuk sinkronisasi otomatis ke Google Sheets (lihat database/GoogleAppsScript_Pembukuan.gs)
+    googleSheetsWebhookUrl: "",
+    // PIN awal untuk membuka Dashboard Pembukuan Owner (pembukuan.html) — bisa diganti di Pengaturan
+    ownerPin: "1234",
+    // Ukuran kertas Thermal Printer default (58 atau 80 mm)
+    defaultPaperMm: 58,
+  },
+
+  // ==========================================================================
+  // MENU KHUSUS KASIR TABLET (PASAR DURIAN / KEBUN / BAZAR) & DATABASE HPP
+  // Catatan: `costPrice` adalah Harga Beli / Modal (Rp) yang bisa Anda isi
+  // manual di sini ATAU langsung lewat tabel "Master Harga Beli (HPP) & Jual"
+  // di halaman `pembukuan.html` (otomatis menghitung Laba Kotor / Margin!).
+  // ==========================================================================
+  posMenuExtras: [
+    // --- DURIAN LOKAL SORTIR GRADE (PASAR DURIAN & KEBUN) ---
+    {
+      id: "lokal-grade-a",
+      name: "Durian Lokal Grade A",
+      category: "lokal-grade",
+      price: 120000,
+      costPrice: 0, // <-- Isi Harga Beli / Modal manual nanti (Rp)
+      unit: "buah",
+      avgWeightKg: 1.6,
+      defaultQty: 1,
+      badge: "Grade A • 120rb",
+      image: "assets/images/lokal-premium-3.jpg",
+    },
+    {
+      id: "lokal-grade-b",
+      name: "Durian Lokal Grade B",
+      category: "lokal-grade",
+      price: 80000,
+      costPrice: 0, // <-- Isi Harga Beli / Modal manual nanti (Rp)
+      unit: "buah",
+      avgWeightKg: 1.3,
+      defaultQty: 1,
+      badge: "Grade B • 80rb",
+      image: "assets/images/lokal-premium-2.jpg",
+    },
+    {
+      id: "lokal-grade-c",
+      name: "Durian Lokal Grade C",
+      category: "lokal-grade",
+      price: 50000,
+      costPrice: 0, // <-- Isi Harga Beli / Modal manual nanti (Rp)
+      unit: "buah",
+      avgWeightKg: 1.0,
+      defaultQty: 1,
+      badge: "Grade C • 50rb",
+      image: "assets/images/lokal-premium-1.jpg",
+    },
+    {
+      id: "lokal-kril",
+      name: "Durian Lokal Kril",
+      category: "lokal-grade",
+      price: 30000,
+      costPrice: 0, // <-- Isi Harga Beli / Modal manual nanti (Rp)
+      unit: "buah",
+      avgWeightKg: 0.8,
+      defaultQty: 1,
+      badge: "Kril • 30rb",
+      image: "assets/images/lokal-premium-1.jpg",
+    },
+
+    // --- MENU OLAHAN & DESSERT DURIAN ---
+    {
+      id: "es-krim-durian",
+      name: "Es Krim Durian",
+      category: "olahan",
+      price: 10000,
+      costPrice: 0, // <-- Isi Harga Beli / Modal manual nanti (Rp)
+      unit: "cup",
+      avgWeightKg: 0.15,
+      defaultQty: 1,
+      badge: "Dessert • 10rb",
+      iconType: "ice-cream",
+    },
+    {
+      id: "es-teler-durian",
+      name: "Es Teler Durian",
+      category: "olahan",
+      price: 0,     // 0 = "Harga Menyusul" (bisa diisi kapan saja atau diketik saat diklik di kasir)
+      costPrice: 0, // <-- Isi Harga Beli / Modal manual nanti (Rp)
+      unit: "porsi",
+      avgWeightKg: 0.35,
+      defaultQty: 1,
+      pricePending: true,
+      badge: "Harga Menyusul",
+      iconType: "es-teler",
+    },
+  ],
+
+  // Database Harga Beli / Modal (HPP) Awal untuk 6 Varian Utama & 4 Hampers (Isi manual kapan saja)
+  defaultCostPrices: {
+    "duri-hitam": 0,
+    "musang-king": 0,
+    "masmuar": 0,
+    "bawor": 0,
+    "lokal-premium": 0,
+    "lokal-super": 0,
+    "lokal-grade-a": 0,
+    "lokal-grade-b": 0,
+    "lokal-grade-c": 0,
+    "lokal-kril": 0,
+    "es-krim-durian": 0,
+    "es-teler-durian": 0,
+    "hampers-lokal-super": 0,
+    "hampers-keseneng-klasik": 0,
+    "hampers-trio-nusantara": 0,
+    "hampers-sultan": 0,
   },
 
   // Katalog 6 Varian Durian Satuan

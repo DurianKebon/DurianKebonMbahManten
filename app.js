@@ -319,7 +319,10 @@
   }
 
   function getCartTotal() {
-    return state.cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+    if (window.MbahMantenCore) {
+      return window.MbahMantenCore.computeOrderTotals(state.cart, 0, 0).netIdr;
+    }
+    return state.cart.reduce((sum, item) => sum + Math.round(item.unitPrice * item.qty), 0);
   }
 
   function updateCartUI() {
@@ -332,27 +335,41 @@
       listEl.innerHTML = `<p style="text-align:center;color:var(--ink-500);padding:16px;">Keranjang masih kosong. Pilih varian durian atau paket hampers terlebih dahulu.</p>`;
     } else {
       listEl.innerHTML = state.cart
-        .map(
-          (item) => `
+        .map((item) => {
+          const lineSub = window.MbahMantenCore
+            ? window.MbahMantenCore.computeLineSubtotal(item.unitPrice, item.qty, item.unit)
+            : Math.round(item.qty * item.unitPrice);
+          return `
           <div class="cart-row">
             <div>
               <strong>${item.name}</strong>
-              <small>${item.qty} ${item.unit} × ${formatIDR(item.unitPrice)} = <strong>${formatIDR(item.qty * item.unitPrice)}</strong></small>
+              <small>${item.qty} ${item.unit} × ${formatIDR(item.unitPrice)} = <strong>${formatIDR(lineSub)}</strong></small>
             </div>
             <button type="button" class="cart-remove" data-remove="${item.id}">Hapus</button>
           </div>
-        `
-        )
+        `;
+        })
         .join("");
     }
 
     document.getElementById("cartTotalDisplay").textContent = formatIDR(getCartTotal());
 
-    // Cek apakah Mayar.id sudah diaktifkan (mayarActive: true)
+    // Reset inline QRIS view when editing cart
+    const webQrisStep = document.getElementById("webQrisStep");
+    const checkoutForm = document.getElementById("checkoutForm");
+    if (webQrisStep && checkoutForm) {
+      webQrisStep.style.display = "none";
+      checkoutForm.style.display = "block";
+    }
+
+    // Prioritaskan QRIS Dinamis Instan Terbukukan -> Mayar.id -> WhatsApp
     const mayarUrl = resolveMayarLink();
     const payBtn = document.getElementById("payNowBtn");
     const statusNote = document.getElementById("paymentStatusNote");
-    if (mayarUrl) {
+    if (CFG.payment.instantQrisCheckout && window.MbahMantenCore && window.MbahMantenQR) {
+      payBtn.textContent = "Bayar Instan via QRIS Dinamis →";
+      statusNote.innerHTML = `⚡ <strong>QRIS Dinamis Terbukukan:</strong> Munculkan kode QRIS dengan nominal otomatis terkunci dan tercatat langsung di Pembukuan Resmi Mbah Manten.`;
+    } else if (mayarUrl) {
       payBtn.textContent = "Bayar Otomatis via Mayar.id (QRIS / VA) →";
       statusNote.innerHTML = `✅ <strong>Mayar.id Aktif:</strong> Anda akan langsung diarahkan ke halaman bayar resmi QRIS / Virtual Account / E-Wallet.`;
     } else {
@@ -370,25 +387,32 @@
     return CFG.payment.defaultMayarLink || "";
   }
 
-  function buildWhatsAppOrderText(customer) {
+  function buildWhatsAppOrderText(customer, invoiceId = "", paidViaQris = false) {
     const lines = [
       `Halo *Kebon Durian Mbah Manten* 🌳🥭`,
-      `Saya ingin memesan durian premium:`,
+      paidViaQris
+        ? `Saya sudah melakukan pembayaran *QRIS DINAMIS* dengan detail nota:`
+        : `Saya ingin memesan durian premium:`,
+      invoiceId ? `*No. Nota Pembukuan:* ${invoiceId}` : "",
       ``,
       `*Detail Pesanan:*`,
-      ...state.cart.map(
-        (item, idx) =>
-          `${idx + 1}. ${item.name} — ${item.qty} ${item.unit} (${formatIDR(item.qty * item.unitPrice)})`
-      ),
+      ...state.cart.map((item, idx) => {
+        const sub = window.MbahMantenCore
+          ? window.MbahMantenCore.computeLineSubtotal(item.unitPrice, item.qty, item.unit)
+          : Math.round(item.qty * item.unitPrice);
+        return `${idx + 1}. ${item.name} — ${item.qty} ${item.unit} (${formatIDR(sub)})`;
+      }),
       ``,
-      `*Estimasi Total:* ${formatIDR(getCartTotal())} (belum ongkir box bis/travel)`,
+      `*Total Durian:* ${formatIDR(getCartTotal())} ${paidViaQris ? "(SUDAH SCAN QRIS)" : "(belum ongkir box bis/travel)"}`,
       `*Nama:* ${customer.name}`,
       `*No. WA:* ${customer.phone}`,
       `*Kota Tujuan:* ${customer.city}`,
       `*Pengiriman:* ${customer.method}`,
       customer.note ? `*Catatan:* ${customer.note}` : "",
       ``,
-      `Mohon konfirmasi stok, ongkir box, dan pembayaran ya. Terima kasih!`,
+      paidViaQris
+        ? `Mohon dicek mutasi QRIS untuk Nota *${invoiceId}* dan info jadwal pengiriman box ya. Terima kasih!`
+        : `Mohon konfirmasi stok, ongkir box, dan pembayaran ya. Terima kasih!`,
     ].filter(Boolean);
 
     return encodeURIComponent(lines.join("\n"));
@@ -428,6 +452,8 @@
     };
   }
 
+  let pendingWebOrder = null;
+
   document.getElementById("checkoutForm").addEventListener("submit", (e) => {
     e.preventDefault();
     if (state.cart.length === 0) {
@@ -439,6 +465,49 @@
     const total = getCartTotal();
     trackEvent("InitiateCheckout", { value: total, currency: "IDR", num_items: state.cart.length });
 
+    // Mode 1: Instant Dynamic QRIS + Dual Ledger Sync
+    if (
+      CFG.payment.instantQrisCheckout &&
+      window.MbahMantenCore &&
+      window.MbahMantenQR &&
+      window.MbahMantenStorage
+    ) {
+      const Core = window.MbahMantenCore;
+      const Store = window.MbahMantenStorage;
+      const settings = Store.loadSettings();
+      const invoiceId = Store.createInvoiceNumber("WEB");
+
+      let baseQris = settings.qrisStaticBase || (CFG.pos && CFG.pos.qrisStaticBase) || "";
+      let isDemo = false;
+      if (baseQris) {
+        try {
+          Core.validateQrisPayload(baseQris);
+        } catch (_) {
+          baseQris = "";
+        }
+      }
+      if (!baseQris) {
+        baseQris = Core.buildDemoStaticQris("DURIAN MBAH MANTEN", "WONOSOBO");
+        isDemo = true;
+      }
+
+      const dynamicPayload = Core.buildDynamicQris(baseQris, total, { billNumber: invoiceId });
+      pendingWebOrder = { invoiceId, customer, total, isDemo };
+
+      document.getElementById("webQrisInvoiceLabel").textContent = `No. Nota: ${invoiceId}${
+        isDemo ? " (Simulasi QRIS)" : ""
+      }`;
+      document.getElementById("webQrisAmountLabel").textContent = formatIDR(total);
+      document.getElementById("webQrisSvgBox").innerHTML = window.MbahMantenQR.toSvgString(dynamicPayload, {
+        margin: 2,
+      });
+
+      document.getElementById("checkoutForm").style.display = "none";
+      document.getElementById("webQrisStep").style.display = "block";
+      return;
+    }
+
+    // Mode 2: Mayar.id or WhatsApp Fallback
     const mayarUrl = resolveMayarLink();
     if (mayarUrl) {
       window.open(mayarUrl, "_blank", "noopener");
@@ -447,6 +516,58 @@
       window.open(waUrl, "_blank", "noopener");
     }
   });
+
+  const backFromWebQrisBtn = document.getElementById("backFromWebQrisBtn");
+  if (backFromWebQrisBtn) {
+    backFromWebQrisBtn.addEventListener("click", () => {
+      document.getElementById("webQrisStep").style.display = "none";
+      document.getElementById("checkoutForm").style.display = "block";
+    });
+  }
+
+  const confirmWebQrisBtn = document.getElementById("confirmWebQrisBtn");
+  if (confirmWebQrisBtn) {
+    confirmWebQrisBtn.addEventListener("click", () => {
+      if (!pendingWebOrder || !window.MbahMantenCore || !window.MbahMantenStorage) return;
+      const totals = window.MbahMantenCore.computeOrderTotals(state.cart, 0, 0);
+      window.MbahMantenStorage.recordTransaction({
+        invoiceId: pendingWebOrder.invoiceId,
+        locationCode: "WEB",
+        locationName: "Website Online / Luar Kota",
+        channel: "WEBSITE_QRIS",
+        cashierName: "Checkout Web",
+        customerName: pendingWebOrder.customer.name,
+        customerPhone: pendingWebOrder.customer.phone,
+        customerCity: pendingWebOrder.customer.city,
+        items: totals.items,
+        totalWeightGrams: totals.totalWeightGrams,
+        totalWeightKg: totals.totalWeightKg,
+        grossIdr: totals.grossIdr,
+        discountIdr: 0,
+        extraFeeIdr: 0,
+        netIdr: totals.netIdr,
+        paymentMethod: "QRIS",
+        qrisMode: pendingWebOrder.isDemo ? "DEMO_WEB" : "DYNAMIC_WEB_QRIS",
+        status: "paid",
+        note: `${pendingWebOrder.customer.method}${
+          pendingWebOrder.customer.note ? " | " + pendingWebOrder.customer.note : ""
+        }`,
+      });
+
+      trackEvent("Purchase", { value: totals.netIdr, currency: "IDR" });
+      const waUrl = `https://wa.me/${CFG.brand.whatsappNumber}?text=${buildWhatsAppOrderText(
+        pendingWebOrder.customer,
+        pendingWebOrder.invoiceId,
+        true
+      )}`;
+      window.open(waUrl, "_blank", "noopener");
+
+      state.cart = [];
+      pendingWebOrder = null;
+      closeCheckoutModal();
+      updateCartUI();
+    });
+  }
 
   const waCheckoutBtn = document.getElementById("waCheckoutBtn");
   if (waCheckoutBtn) {
