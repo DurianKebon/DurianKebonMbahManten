@@ -151,6 +151,8 @@
     try {
       const out = await api(action, payload);
       if (out && out.stock) S.stock = out.stock;
+      if (out && out.today) S.today = out.today;
+      persistCache();
       return { online: true, out };
     } catch (e) {
       if (!(e instanceof OfflineError)) throw e;
@@ -475,22 +477,19 @@
   }
   async function saveInDraft() {
     if (!S.inDraft.length) return;
-    const sumber = $("#inSumber").value.trim();
-    const catatan = $("#inCatatan").value.trim();
     const btn = $("#inSaveBtn");
     btn.disabled = true; btn.textContent = "Menyimpan…";
-    let ok = 0, offline = 0;
+    const items = S.inDraft.map((x) => ({ produkId: x.id, qty: x.qty, catatan: "@" + rp(x.harga) + "/" + x.satuan, clientId: x.key }));
+    const delta = {};
+    S.inDraft.forEach((x) => (delta[x.id] = round3((delta[x.id] || 0) + x.qty)));
+    const payload = { items, sumber: $("#inSumber").value.trim(), catatan: $("#inCatatan").value.trim(), clientId: uid() };
     try {
-      while (S.inDraft.length) {
-        const x = S.inDraft[0];
-        const payload = { produkId: x.id, qty: x.qty, sumber, catatan: [catatan, "@" + rp(x.harga) + "/" + x.satuan].filter(Boolean).join(" "), clientId: x.key };
-        const r = await submitOp("stockIn", payload, { [x.id]: x.qty });
-        if (r.online) ok++; else offline++;
-        S.inDraft.shift();
-      }
-      toast(offline ? `${ok} tersimpan, ${offline} antre offline` : `${ok} item stok masuk tersimpan`);
+      const r = await submitOp("stockInBatch", payload, delta);
+      const n = S.inDraft.length;
+      S.inDraft = [];
       $("#inSumber").value = ""; $("#inCatatan").value = "";
-      if (!offline) refresh(true); else renderAll();
+      toast(r.online ? `${n} item stok masuk tersimpan` : "Offline: disimpan, terkirim saat online");
+      renderAll();
     } catch (err) {
       toast(err.message, true);
       renderInGrid(); renderInDraft();
@@ -574,7 +573,7 @@
             <p class="muted" style="text-align:center;margin-bottom:12px;">${r.online ? "Nota " + esc(r.out.nota) + " tersimpan di Google Sheets." : "Offline: nota disimpan di HP & otomatis terkirim saat online."}</p>
             <button class="btn primary block" id="doneBtn">Transaksi Baru</button>`);
           $("#doneBtn").onclick = closeModal;
-          if (r.online) refresh(true); else renderAll();
+          renderAll();
         } catch (e) {
           toast(e.message, true);
           btn.disabled = false; btn.textContent = "Simpan & Lunas";
@@ -779,7 +778,7 @@
         const r = await submitOp("warranty", f, { [p.id]: -qty });
         toast(r.online ? "Tercatat & stok dipotong" : "Offline: disimpan, terkirim saat online");
         e.target.reset(); updateUnitHint($("select[name=produkId]", e.target));
-        if (r.online) refresh(true); else renderAll();
+        renderAll();
       } catch (err) { toast(err.message, true); }
     };
 

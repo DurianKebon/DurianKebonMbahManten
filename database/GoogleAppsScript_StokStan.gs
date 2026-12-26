@@ -100,7 +100,15 @@ function getSheet_(name) {
   return s;
 }
 
+// Cache baca per-eksekusi: tiap sheet cukup dibaca 1x per request (jauh lebih cepat).
+const MEMO_ = {};
+function invalidate_(name) { delete MEMO_[name]; }
 function readRows_(name) {
+  if (MEMO_[name]) return MEMO_[name];
+  MEMO_[name] = readRowsRaw_(name);
+  return MEMO_[name];
+}
+function readRowsRaw_(name) {
   const s = getSheet_(name);
   const last = s.getLastRow();
   if (last < 2) return [];
@@ -115,6 +123,7 @@ function readRows_(name) {
 
 function appendRows_(name, rows) {
   if (!rows.length) return;
+  invalidate_(name);
   const s = getSheet_(name);
   s.getRange(s.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
 }
@@ -127,6 +136,7 @@ function getSetting_(key, fallback) {
 function setSetting_(key, value) {
   const s = getSheet_(SH.SET);
   const row = readRows_(SH.SET).find((r) => r.Kunci === key);
+  invalidate_(SH.SET);
   if (row) s.getRange(row._row, 2).setNumberFormat("@").setValue(String(value));
   else appendRows_(SH.SET, [[key, String(value)]]);
 }
@@ -204,9 +214,10 @@ function doPost(e) {
   try { req = JSON.parse((e && e.postData && e.postData.contents) || "{}"); }
   catch (_) { return json_({ ok: false, error: "Format request tidak valid" }); }
 
-  const lock = LockService.getScriptLock();
+  const READ_ONLY = { login: 1, logout: 1, bootstrap: 1, daySummary: 1, report: 1 };
+  const lock = READ_ONLY[req.action] ? null : LockService.getScriptLock();
   try {
-    lock.waitLock(20000);
+    if (lock) lock.waitLock(20000);
     const handler = ACTIONS[req.action];
     if (!handler) fail_("Aksi tidak dikenali: " + req.action);
     const data = handler(req);
@@ -214,7 +225,7 @@ function doPost(e) {
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err), code: err.code || "ERR" });
   } finally {
-    try { lock.releaseLock(); } catch (_) {}
+    if (lock) try { lock.releaseLock(); } catch (_) {}
   }
 }
 
@@ -270,14 +281,40 @@ const ACTIONS = {
   stockIn: function (req) {
     const sess = getSession_(req.token);
     const stan = resolveStan_(sess, req.stan);
-    return addMovement_(sess, stan, "MASUK", req, +1);
+    return withToday_(stan, addMovement_(sess, stan, "MASUK", req, +1));
+  },
+
+  // Banyak item stok masuk dalam 1 request (dipakai tombol "Simpan" daftar stok masuk).
+  stockInBatch: function (req) {
+    const sess = getSession_(req.token);
+    const stan = resolveStan_(sess, req.stan);
+    const items = Array.isArray(req.items) ? req.items : [];
+    if (!items.length) fail_("Daftar stok masuk kosong");
+    const done = {};
+    readRows_(SH.MUTASI).forEach((r) => { if (r.Client_ID) done[String(r.Client_ID)] = 1; });
+    const pm = productMap_();
+    const waktu = nowStr_();
+    const rows = [];
+    items.forEach((it, i) => {
+      if (it.clientId && done[String(it.clientId)]) return;
+      const p = pm[it.produkId];
+      if (!p) fail_("Produk tidak dikenal: " + it.produkId);
+      let qty = Math.abs(Number(it.qty));
+      qty = p.Satuan === "kg" ? round3_(qty) : Math.round(qty);
+      if (!(qty > 0)) fail_("Jumlah " + p.Nama + " harus lebih dari 0");
+      const catatan = [req.sumber, it.catatan || req.catatan].filter(Boolean).join(" • ");
+      rows.push([newId_("MAS-") + i, waktu, waktu.slice(0, 10), stan, "MASUK", String(p.ID), p.Nama, p.Satuan,
+        qty, "", sess.name, catatan, String(it.clientId || "")]);
+    });
+    appendRows_(SH.MUTASI, rows);
+    return withToday_(stan, { saved: rows.length, stock: stockFor_(stan) });
   },
 
   warranty: function (req) {
     const sess = getSession_(req.token);
     const stan = resolveStan_(sess, req.stan);
     const tipe = ["GARANSI", "RUSAK"].indexOf(req.tipe) >= 0 ? req.tipe : "GARANSI";
-    return addMovement_(sess, stan, tipe, req, -1);
+    return withToday_(stan, addMovement_(sess, stan, tipe, req, -1));
   },
 
   adjust: function (req) {
@@ -331,7 +368,7 @@ const ACTIONS = {
       nota + "-" + (i + 1), waktu, tanggal, stan, "JUAL", c.id, c.nama, c.satuan, -c.qty,
       nota, sess.name, "", String(req.clientId || "") + ":" + i,
     ]));
-    return { nota: nota, waktu: waktu, total: total, kembali: dibayar - total, items: clean, stock: stockFor_(stan) };
+    return withToday_(stan, { nota: nota, waktu: waktu, total: total, kembali: dibayar - total, items: clean, stock: stockFor_(stan) });
   },
 
   voidSale: function (req) {
@@ -341,6 +378,7 @@ const ACTIONS = {
     if (!row) fail_("Nota tidak ditemukan");
     if (row.Status === "BATAL") fail_("Nota sudah dibatalkan");
     const s = getSheet_(SH.JUAL);
+    invalidate_(SH.JUAL);
     s.getRange(row._row, 13).setValue("BATAL");
     s.getRange(row._row, 14).setValue(String(row.Catatan || "") + " | BATAL: " + String(req.alasan || "-"));
     const items = JSON.parse(row.Items_JSON || "[]");
@@ -374,6 +412,7 @@ const ACTIONS = {
     if (rows.some((r) => String(r.PIN) === pin && String(r.Kode) !== kode)) fail_("PIN sudah dipakai stan lain");
     const s = getSheet_(SH.STAN);
     const existing = rows.find((r) => String(r.Kode) === kode);
+    invalidate_(SH.STAN);
     if (existing) {
       s.getRange(existing._row, 2, 1, 4).setValues([[nama, pin, status, String(req.alamat || "")]]);
     } else {
@@ -395,6 +434,7 @@ const ACTIONS = {
     const kategori = ["lokal", "premium", "olahan", "lainnya"].indexOf(req.kategori) >= 0 ? req.kategori : "lainnya";
     const row = [id, nama, kategori, satuan, money_(req.harga), money_(req.hpp), req.aktif === false ? "TIDAK" : "YA", Number(req.urut || 99)];
     const existing = readRows_(SH.PRODUK).find((r) => String(r.ID) === id);
+    invalidate_(SH.PRODUK);
     if (existing) getSheet_(SH.PRODUK).getRange(existing._row, 1, 1, 8).setValues([row]);
     else appendRows_(SH.PRODUK, [row]);
     return true;
@@ -450,6 +490,8 @@ const ACTIONS = {
 // ---------------------------------------------------------------------------
 // LOGIKA STOK
 // ---------------------------------------------------------------------------
+function withToday_(stan, out) { out.today = daySummary_(stan, todayStr_()); return out; }
+
 function productMap_() {
   const map = {};
   readRows_(SH.PRODUK).forEach((p) => (map[String(p.ID)] = p));

@@ -3,7 +3,7 @@
  * Request ke Google Apps Script TIDAK pernah di-cache (data selalu live).
  * Naikkan VERSION setiap kali file stan diubah agar HP mengambil versi baru.
  */
-const VERSION = "stan-v2";
+const VERSION = "stan-v3";
 const ASSETS = [
   "stan.html",
   "stan-config.js",
